@@ -1,0 +1,18 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Put Aditya's and KS's Google sign-in emails here.
+    function member() {
+      return request.auth != null
+        && request.auth.token.email in ['aditya@example.com', 'ks@example.com'];
+    }
+    // Shared library: items, progress, lists, digests.
+    match /{collection}/{docId} {
+      allow read, write: if member() && collection != 'data';
+    }
+    // Each person's own highlights, notes and pasted papers: only they can see them.
+    match /data/users/{uid}/{rest=**} {
+      allow read, write: if member() && request.auth.uid == uid;
+    }
+  }
+}
