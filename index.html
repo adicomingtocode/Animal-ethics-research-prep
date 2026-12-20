@@ -310,6 +310,23 @@ details.ngroup .ncards{padding:0 18px 12px}
 mark.sq{background:color-mix(in srgb,var(--yellow) 60%,transparent);color:inherit;border-radius:2px}
 @media (max-width:860px){.ncols{grid-template-columns:1fr}.nplist{display:none}.npsel{display:block}.nbar{position:static}}
 .notes-db2 .an .acts{margin-top:2px}
+/* PhD guide */
+.guide{max-width:860px}
+.guide header,.guide nav{max-width:none;margin:0;padding:0;border:0;background:none;position:static;display:block;height:auto;box-shadow:none}
+.guide nav.g-jump{display:flex}
+.g-intro{font-size:17px;color:var(--muted);margin:0 0 12px}
+.guide .g-jump{flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.g-jump a{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none;font:600 14px var(--ui)}
+.g-jump a:hover{background:var(--line)}
+.g-jump i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.g-sec{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c,var(--line));border-radius:14px;padding:20px 26px 10px;margin-bottom:20px;scroll-margin-top:80px}
+.g-sec h2{font:700 22px var(--ui);letter-spacing:-.01em;margin:0}
+.g-sec header p{margin:4px 0 6px;color:var(--muted)}
+.g-sec ol{margin:10px 0;padding-left:22px;display:grid;gap:10px}
+.g-sec li{line-height:1.5;padding-left:4px}
+.g-sec li::marker{font:700 14px var(--ui);color:var(--muted)}
+.g-sec li b{font-family:var(--ui);font-weight:700}
+.g-links ul{margin:10px 0 14px;padding-left:20px;display:grid;gap:8px}
 /* comments */
 .ccount{font-weight:500;color:var(--muted);margin-left:4px}
 .cthread{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px}
@@ -808,7 +825,8 @@ const TABS=[
   {id:'debates',label:'Debates & questions',ink:'pink',match:i=>['debate','question'].includes(i.kind)},
   {id:'videos',label:'Videos & talks',ink:'yellow',match:i=>['video','talk'].includes(i.kind)||/(^|\/\/)(www\.)?(youtube\.com|youtu\.be)\//.test(i.url||'')||!!i.video},
   {id:'reading',label:'My reading',ink:'ink',match:i=>true},
-  {id:'notes',label:'My notes',ink:'green',match:i=>false}
+  {id:'notes',label:'My notes',ink:'green',match:i=>false},
+  {id:'guide',label:'PhD guide',ink:'green',match:i=>false}
 ];
 const KIND={paper:'Paper',book:'Book',report:'Report',preprint:'Preprint',post:'Post',thesis:'PhD thesis',journal:'Journal',event:'Event',group:'Group',talk:'Talk',podcast:'Podcast',debate:'Debate',question:'Question',video:'Video'};
 const STATUS=[['unread','Not started'],['toread','To read'],['reading','Reading'],['read','Read']];
@@ -881,11 +899,11 @@ const pg=id=>prog[id]||{};
 
 function tabItems(t){const T=TABS.find(x=>x.id===t);let L=items.filter(T.match);if(t==='reading')L=L.filter(i=>(pg(i.id).status||'unread')!=='unread'||pg(i.id).star||pg(i.id).notes);return L}
 
-const RAIL=[[null,['overview','notes','reading']],['Reading lists',['list-aditya','list-ks']],['Library',['animal-ethics','mind','interest','debates','videos']],['Follow',['journals','events','groups']]];
-const RAIL_ICON={overview:'M4 11 12 4l8 7v9h-5v-6H9v6H4z',notes:'M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5',reading:'M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-1 .2'};
+const RAIL=[[null,['overview','notes','reading','guide']],['Reading lists',['list-aditya','list-ks']],['Library',['animal-ethics','mind','interest','debates','videos']],['Follow',['journals','events','groups']]];
+const RAIL_ICON={guide:'M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3zM9.5 19h5M10.5 21h3',overview:'M4 11 12 4l8 7v9h-5v-6H9v6H4z',notes:'M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5',reading:'M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-1 .2'};
 function renderTabs(){
   const byId=Object.fromEntries(TABS.map(t=>[t.id,t]));
-  $('#tabs').innerHTML=RAIL.map(([h,ids])=>`${h?`<h3>${h}</h3>`:''}`+ids.map(id=>{const t=byId[id];if(!t)return'';const n=id==='overview'?'':id==='notes'?annos.length:tabItems(id).length;
+  $('#tabs').innerHTML=RAIL.map(([h,ids])=>`${h?`<h3>${h}</h3>`:''}`+ids.map(id=>{const t=byId[id];if(!t)return'';const n=id==='overview'||id==='guide'?'':id==='notes'?annos.length:tabItems(id).length;
     return `<button data-t="${t.id}" style="--c:var(${INKVAR[t.ink]||'--ink'})" aria-current="${st.tab===t.id?'page':'false'}">${RAIL_ICON[id]?`<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="${RAIL_ICON[id]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`:'<i class="dot"></i>'}<span>${t.label}</span>${n!==''?`<span class="n">${n}</span>`:''}</button>`}).join('')).join('<hr>')+
   `<hr><button id="exportBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Export backup</span></button>`+
   (window.RR_STANDALONE?`<button id="importBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Import backup</span></button><input type="file" id="importFile" accept="application/json,.json" hidden>`:'')+
@@ -946,6 +964,7 @@ function card(i){
 function renderList(){
   if(st.tab==='overview'){renderOverview();return}
   if(st.tab==='notes'){renderNotesDb();return}
+  if(st.tab==='guide'){renderGuide();return}
   const L=filtered();
   $('#count').textContent=st.tab==='all'?`${L.length} result${L.length===1?'':'s'} for “${st.q}”`:`${(TABS.find(t=>t.id===st.tab)||{}).label||''} · ${L.length} item${L.length===1?'':'s'}`;
   if(!items.length){return}
@@ -979,7 +998,7 @@ function renderOverview(){
 function renderAll(){
   const qFocused=document.activeElement?.id==='q';
   renderTabs();
-  const ov=st.tab==='overview'||st.tab==='notes';
+  const ov=st.tab==='overview'||st.tab==='notes'||st.tab==='guide';
   $('#main').classList.toggle('wide',ov);
   if(ov){renderList()}else{renderSide();renderList()}
   if(qFocused){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
@@ -1164,7 +1183,7 @@ async function pullUpdates(){
   if(n)flash(`${n} new paper${n>1?'s':''} added from the latest scan.`)}
 function fromHash(){const h=location.hash.slice(1);if(TABS.some(t=>t.id===h))st.tab=h}
 window.addEventListener('hashchange',()=>{fromHash();renderAll()});
-fromHash();renderTabs();if(st.tab!=='overview'&&st.tab!=='notes')renderSide();else $('#main').classList.add('wide');
+fromHash();renderTabs();if(!['overview','notes','guide'].includes(st.tab))renderSide();else $('#main').classList.add('wide');
 
 (async()=>{
   const timer=setTimeout(()=>{if(!items.length)$('#list').innerHTML='<div class="empty">Your library can’t be reached yet. Check your connection — it will appear when it loads.</div>'},10000);
@@ -1569,6 +1588,59 @@ function markQ(html){
 function dayLabel(t){const d=new Date(t),n=new Date();const k=x=>x.toDateString();const y=new Date(n);y.setDate(n.getDate()-1);
   if(isNaN(d))return 'Earlier';if(k(d)===k(n))return 'Today';if(k(d)===k(y))return 'Yesterday';
   return d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
+const GUIDE=[
+ {id:'read',h:'Reading papers',ink:'blue',lede:'Read fewer papers properly rather than many badly.',items:[
+  ['Triage in ten minutes','Read the abstract, the last paragraph of the introduction, the section headings and the conclusion, then decide: skim, read, or study closely.'],
+  ['Name the thesis first','Before reading on, write the paper’s main claim in one sentence. If you can’t, reread the introduction.'],
+  ['Rebuild the argument','Put the core argument into numbered premises and mark the one premise doing the real work; that is usually where your reply goes.'],
+  ['Split the empirical from the normative','In animal ethics especially, check the science (sentience evidence, welfare estimates, population numbers) separately from the moral reasoning built on it.'],
+  ['Hunt for the weakest reply','Read the objections section critically: which objection does the author answer least convincingly?'],
+  ['Use a four-line record','For every paper note: claim · argument · best objection · how it bears on your chapter. Highlight the claim here and put the rest in a note.'],
+  ['Read the critics','For any paper you rely on, read at least one published reply. PhilPapers and Google Scholar “cited by” lists find them fast.'],
+  ['Keep a debate map','For each thesis topic, keep a running map of positions, key papers and open questions; it becomes your literature review.']]},
+ {id:'write',h:'Writing papers',ink:'pink',lede:'A paper defends one claim, clearly, against its best objections.',items:[
+  ['One paper, one claim','State your thesis on the first page, ideally in the first paragraph, and make every section serve it.'],
+  ['Outline before drafting','Write the abstract and a section-by-section outline first; most stuck drafts are missing a clear argument, not words.'],
+  ['Say what is new','Write one sentence on your contribution: a new argument, objection, distinction or application. Reviewers look for it.'],
+  ['Signpost generously','Give a roadmap paragraph and open each section by saying what it does; assume a busy reader who skims.'],
+  ['Define and hold your terms','Fix what you mean by sentience, moral status, welfare or suffering early, and don’t drift between meanings.'],
+  ['Steelman, then answer','Take on the two or three strongest objections in depth rather than many weak ones in passing.'],
+  ['Let arguments carry the weight','Keep the tone analytical rather than emotive; in animal ethics, readers watch for advocacy dressed up as argument.'],
+  ['Get feedback early','Share a two-page argument sketch with your supervisor or peers before writing the full draft.'],
+  ['Revise in passes','Do separate passes for argument, structure, sentences and references; cut anything that doesn’t serve the thesis.'],
+  ['Write little and often','A few hundred words a day beats occasional marathons. Draft and edit in separate sessions.']]},
+ {id:'animal',h:'Animal ethics specifically',ink:'green',lede:'Where the field’s papers tend to win or lose reviewers.',items:[
+  ['Cite the science carefully','Use primary scientific sources and recent consensus statements on animal consciousness, and report their caveats accurately.'],
+  ['Make uncertainty explicit','State credences or use a precautionary framework for uncertain sentience (insects, AI systems) instead of assuming yes or no.'],
+  ['Don’t lean on marginal cases alone','The argument from marginal cases has well-known replies; reviewers expect you to engage them or argue another way.'],
+  ['Connect to mainstream ethics','Link your claim to wider debates (population ethics, aggregation, contractualism, political philosophy); it widens the journals open to you.'],
+  ['Face the hard implications','For wild animal suffering, insects or digital minds, address demandingness and seemingly absurd conclusions head on.'],
+  ['Be precise about the long term','In longtermist, space and s-risk work, spell out time horizons, probabilities and tractability, and flag speculative steps.'],
+  ['Fit the venue','Read recent issues of your target journal (e.g. Journal of Applied Philosophy, Utilitas, Ethics, Policy & Environment, Journal of Animal Ethics, Animal Sentience, Politics and Animals) and match its conventions.']]},
+ {id:'publish',h:'Publishing and workflow',ink:'yellow',lede:'Treat publishing as a pipeline, not a finish line.',items:[
+  ['One chapter, one article','Plan thesis chapters so each can stand alone as a journal article.'],
+  ['Keep papers under review','Journals take months; aim to always have one or two papers submitted.'],
+  ['Turn rejections around fast','Within a week, revise using the reports and send the paper to the next journal on your list.'],
+  ['Answer revisions point by point','In a revise-and-resubmit, reply politely to every comment and say exactly what changed and where.'],
+  ['Present before you submit','Graduate conferences and specialist workshops give you objections while you can still fix them.'],
+  ['Share preprints','Post papers on PhilArchive when the journal’s policy allows, so people can find and cite your work.'],
+  ['Make supervision count','Send your supervisor a short written agenda and the pages to discuss before each meeting.']]}];
+const GUIDE_LINKS=[['Jim Pryor, Guidelines on Writing a Philosophy Paper','http://www.jimpryor.net/teaching/guidelines/writing.html'],
+ ['Eric Schwitzgebel, How to Publish a Journal Article in Philosophy','https://schwitzsplinters.blogspot.com/2020/05/how-to-publish-journal-article-in.html'],
+ ['A guide to writing articles in contemporary philosophy (PhilArchive)','https://philarchive.org/archive/MEHAWG'],
+ ['Dan Korman, Making the Most of Philosophy Grad School','https://philosophy.illinois.edu/sites/default/files/2024-04/Making%20the%20Most%20of%20Philosophy%20Grad%20School%20with%20an%20Eye%20to%20the%20Job%20Market%20by%20Dan%20Korman.pdf'],
+ ['Daily Nous: advice for graduate students','https://dailynous.com/tag/advice/']];
+function renderGuide(){
+  $('#main').classList.add('wide');
+  $('#count').textContent='Practical advice for philosophy PhD students';
+  $('#list').innerHTML=`<div class="guide">
+    <p class="g-intro">Short, actionable habits for reading and writing philosophy, with notes for animal ethics. Jump to a section:</p>
+    <nav class="g-jump">${GUIDE.map(g=>`<a href="#g-${g.id}" data-gjump="${g.id}" style="--c:var(--${g.ink})"><i></i>${esc(g.h)}</a>`).join('')}</nav>
+    ${GUIDE.map(g=>`<section class="g-sec" id="g-${g.id}" style="--c:var(--${g.ink})">
+      <header><h2>${esc(g.h)}</h2><p>${esc(g.lede)}</p></header>
+      <ol>${g.items.map(([l,t])=>`<li><b>${esc(l)}.</b> ${esc(t)}</li>`).join('')}</ol></section>`).join('')}
+    <section class="g-sec g-links"><header><h2>Further reading</h2></header>
+      <ul>${GUIDE_LINKS.map(([l,u])=>`<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)} ↗</a></li>`).join('')}</ul></section></div>`}
 function renderNotesDb(){
   $('#main').classList.add('wide');
   const focusId=document.activeElement&&document.activeElement.id;
@@ -1651,6 +1723,7 @@ document.addEventListener('click',e=>{
   const hlEl=e.target.closest('#rdDoc [data-aid]');if(hlEl){focusAnno(hlEl.dataset.aid);return}
   const nt=e.target.closest('[data-nt]');if(nt){nf.type=nt.dataset.nt;renderNotesDb();return}
   const nw=e.target.closest('[data-nwho]');if(nw){nf.who=nw.dataset.nwho;renderNotesDb();return}
+  const gj=e.target.closest('[data-gjump]');if(gj){e.preventDefault();const t=document.getElementById('g-'+gj.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
   const nv=e.target.closest('[data-nview]');if(nv){nf.view=nv.dataset.nview;renderNotesDb();return}
   const npk=e.target.closest('[data-npick]');if(npk){nf.paper=npk.dataset.npick;renderNotesDb();const m=$('.nmain');if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'});return}
   const qs=e.target.closest('.qwrap>summary');if(qs){setTimeout(()=>{const d=qs.parentElement;nf.qOpen=d.open;if(d.open){const t=$('#qText');t&&t.focus()}},0)}
