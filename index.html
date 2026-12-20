@@ -327,6 +327,37 @@ mark.sq{background:color-mix(in srgb,var(--yellow) 60%,transparent);color:inheri
 .g-sec li::marker{font:700 14px var(--ui);color:var(--muted)}
 .g-sec li b{font-family:var(--ui);font-weight:700}
 .g-links ul{margin:10px 0 14px;padding-left:20px;display:grid;gap:8px}
+/* pinning, summaries, export, rename */
+.an.pinned{background:color-mix(in srgb,var(--yellow) 10%,transparent);border-radius:0 8px 8px 0}
+.an.summary .txt{font-size:16px}
+.pinb{font-size:12px}
+.ptools{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:0 18px 8px;font:13px var(--ui);color:var(--muted)}
+.ptools .exp{margin-left:auto;display:inline-flex;gap:8px;align-items:center}
+.iconlnk{all:unset;cursor:pointer;color:var(--muted);font-size:15px;padding:2px 6px;border-radius:6px;margin-left:6px;vertical-align:middle}
+.iconlnk:hover{background:var(--chip);color:var(--ink)}
+.iconlnk:focus-visible{outline:3px solid var(--blue)}
+.npaper header .rn{flex:1;font:600 17px Newsreader,Georgia,serif;height:38px}
+.sumbox{padding:0 18px 12px}.sumbox textarea{width:100%;font:15px/1.5 var(--ui);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.sumbox .row{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
+.itedit{display:grid;gap:10px;margin:6px 0 12px}
+.itedit label{display:grid;gap:4px;font:600 13px var(--ui);color:var(--muted)}
+.itedit input{font:15px var(--ui);height:38px}
+.itedit .row3{display:grid;grid-template-columns:1fr 110px;gap:10px}
+.itedit .row{display:flex;gap:8px;justify-content:flex-end}
+.rd-title:hover,.rd-title:focus{border-color:var(--line)!important;background:var(--paper)!important;border-radius:8px}
+/* reading buddy */
+.buddy{position:fixed;right:22px;bottom:22px;z-index:46;max-width:290px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(20,22,40,.16);padding:14px 34px 10px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:start}
+.buddy[hidden]{display:none}
+.buddy .ba{font-size:34px;line-height:1;grid-row:span 2;animation:bob 3.2s ease-in-out infinite}
+.buddy p{margin:0;font:500 14.5px/1.4 var(--ui);color:var(--ink)}
+.buddy .bb{display:flex;gap:12px}.buddy .bb .lnk{font-size:12.5px}
+.buddy .bx{all:unset;cursor:pointer;position:absolute;top:6px;right:8px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;color:var(--muted);font-size:18px}
+.buddy .bx:hover{background:var(--chip);color:var(--ink)}
+.buddy .bx:focus-visible{outline:3px solid var(--blue)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.buddy .ba{animation:none}}
+@media (min-width:901px){.buddy{right:384px}}
+@media (max-width:700px){.buddy{left:12px;right:12px;bottom:12px;max-width:none}}
 /* comments */
 .ccount{font-weight:500;color:var(--muted);margin-left:4px}
 .cthread{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px}
@@ -479,7 +510,7 @@ main.wide .list{display:block}
 <div class="rd" id="rd" role="dialog" aria-modal="true" aria-label="Paper reader">
   <div class="rd-top">
     <button class="tool" id="rdClose" title="Back to Research Radar (Esc)">← Back</button>
-    <input class="rd-title" id="rdTitle" aria-label="Paper title" placeholder="Untitled paper">
+    <input class="rd-title" id="rdTitle" aria-label="Paper title (click to rename)" title="Click to rename" placeholder="Untitled paper">
     <button class="tool" id="toolHl" aria-pressed="false" title="Highlighter: anything you select is highlighted and saved">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l-6 6v3h3l6-6"/><path d="M22 6l-4-4-9 9 4 4z"/></svg>Highlighter</button>
     <span class="swatches" role="group" aria-label="Highlight colour">
@@ -500,6 +531,9 @@ main.wide .list{display:block}
   </div>
   <input type="file" id="rdFile" accept="application/pdf,.pdf,.html,.htm,.txt,text/html,text/plain" hidden>
 </div>
+<div class="buddy" id="buddy" hidden role="status"><span class="ba" id="buddyA" aria-hidden="true"></span><p id="buddyQ"></p>
+  <div class="bb"><button type="button" class="lnk" id="buddyNext">Another</button><button type="button" class="lnk" id="buddyOff">Hide for all papers</button></div>
+  <button type="button" class="bx" id="buddyX" aria-label="Close for this paper">×</button></div>
 <div class="selpop" id="selpop" role="toolbar" aria-label="Selection">
   <button id="popHl">Highlight</button><button id="popHlNote">Highlight + note</button>
 </div>
@@ -833,7 +867,7 @@ const STATUS=[['unread','Not started'],['toread','To read'],['reading','Reading'
 let db=null, items=[], prog={}, digests=DIGESTS;
 let uid=null, uroot=null, papers=[], annos=[], dict=null, notesReady=false;
 const R={pid:null,mode:null,pdf:null,tool:false,color:'yellow',page:1,composer:null,observer:null,renderToken:0,showBy:'all',showType:'all'};
-const nf={type:'all',paper:'all',q:'',who:'all',view:'paper',qOpen:false};
+const nf={type:'all',paper:'all',q:'',who:'all',view:'paper',qOpen:false,rename:null,sum:null,sumDraft:''};
 
 const KINK={paper:'blue',preprint:'blue',journal:'blue',book:'pink',debate:'pink',video:'pink',talk:'pink',report:'green',post:'green',podcast:'green',group:'green',thesis:'green',event:'yellow',question:'yellow'};
 const INKVAR={pink:'--pink',blue:'--blue',yellow:'--yellow',green:'--green',ink:'--ink'};
@@ -1005,13 +1039,28 @@ function renderAll(){
   if(openId&&document.activeElement?.id!=='notes')renderDrawer()}
 
 function renderDrawer(){const fid=document.activeElement&&document.activeElement.id;renderDrawerInner();if(fid==='cmtIn'||fid==='replyIn'){const t=$('#'+fid);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
+let editItem=null;
+async function saveItemEdit(){
+  const i=items.find(x=>x.id===openId);if(!i||!db)return;
+  const v=id=>($('#'+id)?.value||'').trim();const title=v('itTitleIn');if(!title){flash('A title is needed.');return}
+  const url=v('itUrlIn');if(url&&!/^https?:\/\//i.test(url)){flash('Links need to start with https://');return}
+  const next={...Object.fromEntries(Object.entries(i).filter(([k])=>k!=='id')),title,by:v('itByIn'),year:v('itYearIn'),venue:v('itVenueIn'),url};
+  try{await db.collection('items').doc(i.id).set(next);editItem=null;
+    const pp=paperById('it-'+i.id);if(pp)await savePaper('it-'+i.id,{title});
+    renderDrawer();flash('Saved.')}catch(e){flash(e&&e.code==='permission-denied'?'Only people with edit access can change this.':'Couldn’t save the changes.')}}
 function renderDrawerInner(){
   const i=items.find(x=>x.id===openId);if(!i)return closeDrawer();
   const p=pg(i.id),s=p.status||'unread',u=safeUrl(i.url);
   $('#drawer').innerHTML=`<button class="btn close" id="closeD">Close</button>
     <span class="kind">${KIND[i.kind]||esc(i.kind)}</span>${i.thesis?' <span class="kind" style="background:var(--yellow-t)">★ Thesis</span>':''}
-    <h2>${esc(i.title)}</h2>
-    <div class="meta">${[i.by,i.venue,i.year].filter(Boolean).map(esc).join(' · ')}</div>
+    ${editItem===i.id?`<div class="itedit">
+      <label>Title<input id="itTitleIn" value="${esc(i.title||'')}"></label>
+      <div class="row3"><label>Authors<input id="itByIn" value="${esc(i.by||'')}"></label><label>Year<input id="itYearIn" value="${esc(i.year||'')}"></label></div>
+      <label>Journal or publisher<input id="itVenueIn" value="${esc(i.venue||'')}"></label>
+      <label>Link<input id="itUrlIn" value="${esc(i.url||'')}" placeholder="https://…"></label>
+      <div class="row"><button class="btn" data-itcancel>Cancel</button><button class="btn primary" data-itsave>Save</button></div></div>`
+    :`<h2>${esc(i.title)}<button class="iconlnk" data-itedit title="Edit title and details" aria-label="Edit title and details">✎</button></h2>
+    <div class="meta">${[i.by,i.venue,i.year].filter(Boolean).map(esc).join(' · ')}</div>`}
     ${i.kind==='event'?`<div class="meta">${[i.when,i.place,i.deadline?('Deadline: '+i.deadline):''].filter(Boolean).map(esc).join(' · ')}</div>`:''}
     ${u?`<p><a href="${esc(u)}" target="_blank" rel="noopener">Open source ↗</a></p>`:''}
     <p><button class="btn primary" id="readItem" data-item="${esc(i.id)}">Read &amp; annotate</button></p>
@@ -1032,7 +1081,7 @@ function renderDrawerInner(){
     ${i.source&&i.source!=='web'?`<p class="meta">Found via ${esc(i.source)}</p>`:''}
     ${i.mine?`<p><button class="btn" id="delItem">Delete this item</button></p>`:''}`;
 }
-function openDrawer(id){if(openId!==id){replyTo=null;cmtDraft='';replyDraft=''}openId=id;renderDrawer();$('#dw').classList.add('open')}
+function openDrawer(id){if(openId!==id){editItem=null;replyTo=null;cmtDraft='';replyDraft=''}openId=id;renderDrawer();$('#dw').classList.add('open')}
 function closeDrawer(){openId=null;$('#dw').classList.remove('open')}
 
 let writing={},pendingNotes={},noteTimer=null;
@@ -1053,6 +1102,9 @@ document.addEventListener('click',e=>{
   const ps=e.target.closest('[data-star]');if(ps){e.stopPropagation();toggleList(ps.dataset.star,ps.dataset.item);return}
   const wc=e.target.closest('[data-who]');if(wc){const w=wc.dataset.who;st.who.has(w)?st.who.delete(w):st.who.add(w);renderSide();renderList();return}
   if(e.target.closest('#bulkBtn')){openBulk();return}
+  if(e.target.closest('[data-itedit]')){editItem=openId;renderDrawer();setTimeout(()=>{const t=$('#itTitleIn');if(t){t.focus();t.select()}},20);return}
+  if(e.target.closest('[data-itcancel]')){editItem=null;renderDrawer();return}
+  if(e.target.closest('[data-itsave]')){saveItemEdit();return}
   const mb=e.target.closest('[data-me]');if(mb){if(mb.dataset.me){setMe(mb.dataset.me)}else{lsSet('rr-person','')}renderDrawer();if(mb.dataset.me)setTimeout(()=>$('#cmtIn')&&$('#cmtIn').focus(),20);return}
   const rb=e.target.closest('[data-reply]');if(rb){replyTo=replyTo===rb.dataset.reply?null:rb.dataset.reply;replyDraft='';renderThread();setTimeout(()=>$('#replyIn')&&$('#replyIn').focus(),20);return}
   const cd=e.target.closest('[data-cdel]');if(cd){if(cd.dataset.confirm){const id=cd.dataset.cdel;const kids=cmts.filter(c=>c.parent===id);[id,...kids.map(k=>k.id)].forEach(x=>db.collection('comments').doc(x).delete().catch(()=>flash('Couldn’t delete that comment.')))}else{cd.dataset.confirm='1';cd.textContent='Click again to delete'}return}
@@ -1075,6 +1127,9 @@ document.addEventListener('click',e=>{
   if(e.target.id==='cancelAdd'||e.target.id==='modal'){$('#modal').classList.remove('on');return}
 });
 document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.id==='rnIn'){e.preventDefault();const s=$('[data-rnsave]');if(s)renamePaper(s.dataset.rnsave,e.target.value);return}
+  if(e.key==='Escape'&&e.target.id==='rnIn'){nf.rename=null;renderNotesDb();return}
+  if(e.key==='Enter'&&e.target.closest&&e.target.closest('.itedit')){e.preventDefault();saveItemEdit();return}
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&(e.target.id==='cmtIn'||e.target.id==='replyIn')){e.preventDefault();const t=e.target,isR=t.id==='replyIn',parent=isR?replyTo:null,val=t.value;
     if(!val.trim())return;t.value='';if(isR){replyDraft='';replyTo=null}else cmtDraft='';
     postComment(val,parent).then(ok=>{if(!ok){t.value=val;if(isR){replyDraft=val}else cmtDraft=val}});return}
@@ -1140,6 +1195,18 @@ $('#bulkForm').addEventListener('submit',async e=>{
   if(!failed){$('#bulkText').value='';setTimeout(()=>{$('#bulk').classList.remove('on')},1600)}
 });
 /* ---- backup: everything (library, lists, statuses, your own highlights and notes) as one JSON file ---- */
+async function saveFile(name,data,mime){
+  try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename:name,data});return true}}catch(e){if(e&&e.code&&e.code!=='unavailable'){if(e.code!=='declined'&&e.code!=='dismissed')flash('Couldn’t save the file ('+e.code+').');return false}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime||'application/octet-stream'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);return true}catch{flash('This view can’t save files.');return false}}
+const slugify=t=>String(t||'paper').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'paper';
+function exportPaperNotes(pid,fmt){
+  const p=paperById(pid)||{};const L=annosFor(pid).sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
+  const rows=L.map(a=>({type:a.isSummary?'summary':a.type,author:a.by?personName(a.by):'',page:a.page||'',quote:a.quote||'',note:a.note||'',colour:a.type==='highlight'?(a.color||'yellow'):'',pinned:!!a.pinned,created:a.created||''}));
+  const base='notes-'+slugify(p.title);
+  if(fmt==='json')return saveFile(base+'.json',JSON.stringify({paper:{title:p.title||'',url:p.url||'',authors:p.by||'',year:p.year||'',venue:p.venue||''},exported:new Date().toISOString(),notes:rows},null,2),'application/json');
+  const cell=v=>{v=String(v??'');return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const head=['type','author','page','quote','note','colour','pinned','created'];
+  return saveFile(base+'.csv','\ufeff'+[head.join(','),...rows.map(r=>head.map(h=>cell(r[h])).join(','))].join('\r\n'),'text/csv')}
 async function exportAll(){
   if(!db){flash('Nothing to export yet.');return}
   const texts={};
@@ -1335,6 +1402,34 @@ function needsSource(id){const p=paperById(id);return !p||!p.mode}
 function openSourceTab(u){u=safeUrl(u);if(!u)return false;try{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();return true}catch{return false}}
 function alertMsg(t){const m=$('#homeMsg');if(m)m.textContent=t}
 
+const BUDDIES=[
+ ['🐝','Bee-lieve in yourself: one more paragraph.'],
+ ['🐢','Slow and steady finishes the paper.'],
+ ['🦉','Whoo’s getting through this argument? You are.'],
+ ['🐙','Eight arms, one paper. You’ve got this in hand.'],
+ ['🐧','Waddle on: the conclusion is just past the objections.'],
+ ['🦔','Prickly argument? Handle it one premise at a time.'],
+ ['🐌','No rush. Snails get there too, and they leave a trail of notes.'],
+ ['🦦','Hold on to the thread. Otters hold paws so they don’t drift.'],
+ ['🐿️','Squirrel away a good quote for later.'],
+ ['🦋','Every great thesis was a caterpillar of half-read PDFs.'],
+ ['🐟','Keep swimming. Footnotes are just shallow water.'],
+ ['🐜','Ants carry fifty times their weight. You can carry one more page.'],
+ ['🦥','Even sloths finish things. Eventually. Beautifully.'],
+ ['🐄','Moo-ve on to the next section, you’re doing great.'],
+ ['🐓','Rise and read: the argument isn’t going to steelman itself.'],
+ ['🦀','Scuttle sideways if you must, but keep going.'],
+ ['🐑','No need to count sheep: this paper will keep you awake.'],
+ ['🐬','Dive deeper. The good stuff is below the abstract.'],
+ ['🐱','Curiosity didn’t hurt this cat. Read on.'],
+ ['🐶','Good reader. Very good reader. One more page?']];
+function buddyFor(pid){let h=0;for(const c of String(pid))h=(h*31+c.charCodeAt(0))>>>0;return h%BUDDIES.length}
+function showBuddy(pid){
+  const el=$('#buddy');if(!el)return;
+  if(lsGet('rr-buddy-off')==='1'||lsGet('rr-buddy-x-'+pid)==='1'){el.hidden=true;return}
+  R.buddyIx=buddyFor(pid);paintBuddy();el.hidden=false;
+  clearInterval(R.buddyT);R.buddyT=setInterval(()=>{if(!R.pid||el.hidden)return;R.buddyIx=(R.buddyIx+1)%BUDDIES.length;paintBuddy()},4*60*1000)}
+function paintBuddy(){const [a,q]=BUDDIES[R.buddyIx];$('#buddyA').textContent=a;$('#buddyQ').textContent=q}
 function openReader(id,focusAid,buf){
   R.pid=id;R.composer=null;R.page=1;
   const p=paperById(id)||{};
@@ -1342,11 +1437,11 @@ function openReader(id,focusAid,buf){
   const o=$('#rdOrig');const u=safeUrl(p.url);o.hidden=!u;if(u)o.href=u;
   $('#rd').classList.add('on');document.body.style.overflow='hidden';
   savePaper(id,{opened:nowISO()});
-  renderSideRd();loadDoc(buf).then(()=>{if(focusAid)focusAnno(focusAid)});
+  showBuddy(id);renderSideRd();loadDoc(buf).then(()=>{if(focusAid)focusAnno(focusAid)});
   setTimeout(()=>$('#rdClose').focus(),30)}
 function closeReader(){
   if(dict&&dict.active())dict.stop().catch(()=>{});
-  R.pid=null;R.pdf=null;R.autoOpened=false;R.renderToken++;if(R.observer)R.observer.disconnect();
+  clearInterval(R.buddyT);$('#buddy').hidden=true;R.pid=null;R.pdf=null;R.autoOpened=false;R.renderToken++;if(R.observer)R.observer.disconnect();
   $('#rd').classList.remove('on');document.body.style.overflow='';$('#rdDoc').innerHTML='';hidePop();
   if(st.tab==='notes'||st.tab==='overview')renderList();renderTabs()}
 
@@ -1474,7 +1569,7 @@ function showPop(){
 function renderSideRd(){
   if(!R.pid)return;const side=$('#rdSide');
   const all=annosFor(R.pid),byP=all.filter(showA);
-  const A=byP.filter(a=>typeOk(a,R.showType)).sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
+  const A=byP.filter(a=>typeOk(a,R.showType)).sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
   const C=R.composer;let cmp='';
   if(C){const att=C.attach&&annos.find(a=>a.id===C.attach);
     cmp=`<div class="composer"><div class="side-h"><h3>${C.kind==='voice'?'Voice note':'Note'}</h3><span>${R.mode==='pdf'?'page '+R.page:''}</span></div>
@@ -1484,7 +1579,7 @@ function renderSideRd(){
       <div class="row">${C.kind==='voice'?`<span class="live" id="cmpLive"></span><button class="btn" id="cmpMic">${dict&&dict.active()&&VT==='cmp'?'■ Stop':'Start talking'}</button>`:''}
         <button class="btn" id="cmpCancel">Cancel</button><button class="btn primary" id="cmpSave">Save note</button></div></div>`}
   const nH=byP.filter(a=>a.type==='highlight').length,nN=byP.length-nH;let lastPg=null;
-  const list=A.map(a=>{let h='';if(R.mode==='pdf'&&a.page&&a.page!==lastPg){h=`<div class="pgh">Page ${a.page}</div>`;lastPg=a.page}else if(R.mode==='pdf'&&!a.page&&lastPg!=='x'){h='<div class="pgh">General</div>';lastPg='x'}return h+anCard(a,false)}).join('');
+  const list=A.map((a,ix)=>{let h='';if(a.pinned){if(ix===0)h='<div class="pgh">Pinned</div>';return h+anCard(a,false)}if(R.mode==='pdf'&&a.page&&a.page!==lastPg){h=`<div class="pgh">Page ${a.page}</div>`;lastPg=a.page}else if(R.mode==='pdf'&&!a.page&&lastPg!=='x'){h='<div class="pgh">General</div>';lastPg='x'}return h+anCard(a,false)}).join('');
   side.innerHTML=`<div class="fpanel"><div class="side-h"><h3>Highlights &amp; notes</h3><span>${all.length}</span></div>
       ${all.some(a=>a.by)?segHtml('data-fwho',R.showBy||'all',personOpts(all)):''}
       ${segHtml('data-ftype',R.showType,[['all','All',byP.length],['highlight','Highlights',nH],['note','Notes',nN]])}</div>${cmp}
@@ -1492,12 +1587,12 @@ function renderSideRd(){
   if(C&&C.kind==='voice')syncMic()}
 function anCard(a,withPaper,inDb){
   const p=paperById(a.paperId)||{};const P=PEOPLE.find(x=>x.id===a.by);
-  const kind=a.type==='highlight'?`<span class="kd"><i style="background:${COLVAR[a.color]||COLVAR.yellow}"></i>Highlight</span>`:a.type==='voice'?'<span class="kd">Voice note</span>':'<span class="kd">Note</span>';
-  return `<div class="an${P?' p-'+P.id:''}" data-aid="${esc(a.id)}">
-    <div class="meta">${P?`<b class="who">${esc(P.name)}</b>`:''}${kind}${a.page?`<span>p. ${a.page}</span>`:''}<span class="dt">${fmtDate(a.created)}</span></div>
+  const kind=a.isSummary?'<span class="kd">Summary</span>':a.type==='highlight'?`<span class="kd"><i style="background:${COLVAR[a.color]||COLVAR.yellow}"></i>Highlight</span>`:a.type==='voice'?'<span class="kd">Voice note</span>':'<span class="kd">Note</span>';
+  return `<div class="an${P?' p-'+P.id:''}${a.pinned?' pinned':''}${a.isSummary?' summary':''}" data-aid="${esc(a.id)}">
+    <div class="meta">${a.pinned?'<span class="pinb" title="Pinned">📌</span>':''}${P?`<b class="who">${esc(P.name)}</b>`:''}${kind}${a.page?`<span>p. ${a.page}</span>`:''}<span class="dt">${fmtDate(a.created)}</span></div>
     ${a.quote?`<blockquote class="q-${esc(a.color||'yellow')}" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">${esc(a.quote)}</blockquote>`:''}
     ${a.note?`<div class="txt">${esc(a.note)}</div>`:''}
-    <div class="acts">${inDb||withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:''}${mineA(a)?`<button class="lnk" ${inDb?'data-jumpedit':'data-edit'}="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button><button class="lnk danger" data-del="${esc(a.id)}">Delete</button>`:''}</div></div>`}
+    <div class="acts"><button class="lnk" data-pin="${esc(a.id)}">${a.pinned?'Unpin':'Pin'}</button>${inDb||withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:''}${mineA(a)?`<button class="lnk" ${inDb?'data-jumpedit':'data-edit'}="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button><button class="lnk danger" data-del="${esc(a.id)}">Delete</button>`:''}</div></div>`}
 function focusAnno(aid){
   const a=annos.find(x=>x.id===aid);if(!a)return;
   const card=document.querySelector(`#rdSide .an[data-aid="${CSS.escape(aid)}"]`);if(card){card.scrollIntoView({block:'nearest'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1400)}
@@ -1581,6 +1676,12 @@ function readBox(){
     <p class="rd-msg" id="homeMsg" style="margin-top:8px">${uid?'':'Sign in to claude.ai to save highlights and notes.'}</p></div>
     <div class="paperlist"><h3>Your papers</h3>${recent.length?recent.map(p=>`<button class="prow" data-paper="${esc(p.id)}"><b>${esc(p.title||'Untitled paper')}</b><span>${annosFor(p.id).length} notes</span></button>`).join(''):'<p class="rd-msg">Papers you open will appear here.</p>'}
     ${papers.length?`<p style="margin-top:10px"><a href="#notes">All notes (${annos.length})</a></p>`:''}</div>${quickBox()}</section>`}
+async function renamePaper(pid,title){
+  title=String(title||'').trim();if(!title)return;
+  const p=paperById(pid);await savePaper(pid,{title,autoTitle:false});
+  if(p&&p.itemId){const it=items.find(i=>i.id===p.itemId);if(it&&db){try{await db.collection('items').doc(it.id).set({...Object.fromEntries(Object.entries(it).filter(([k])=>k!=='id')),title})}catch{}}}
+  if(R.pid===pid)$('#rdTitle').value=title;
+  nf.rename=null;renderNotesDb();flash('Renamed.')}
 function markQ(html){
   if(!nf.q||nf.q.trim().length<2)return html;
   const q=esc(nf.q.trim()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -1635,6 +1736,7 @@ function renderGuide(){
   $('#count').textContent='Practical advice for philosophy PhD students';
   $('#list').innerHTML=`<div class="guide">
     <p class="g-intro">Short, actionable habits for reading and writing philosophy, with notes for animal ethics. Jump to a section:</p>
+    ${lsGet('rr-buddy-off')==='1'?'<p class="rd-msg">Reading buddies are hidden. <button class="lnk" data-buddyon>Show them again</button></p>':''}
     <nav class="g-jump">${GUIDE.map(g=>`<a href="#g-${g.id}" data-gjump="${g.id}" style="--c:var(--${g.ink})"><i></i>${esc(g.h)}</a>`).join('')}</nav>
     ${GUIDE.map(g=>`<section class="g-sec" id="g-${g.id}" style="--c:var(--${g.ink})">
       <header><h2>${esc(g.h)}</h2><p>${esc(g.lede)}</p></header>
@@ -1657,7 +1759,7 @@ function renderNotesDb(){
   const A=nf.paper==='all'?base:(per[nf.paper]||[]);
   const nAll=annos.length,shared=sharedNotes();
   $('#count').textContent=`${nAll} highlight${nAll===1?'':'s'} and notes across ${papers.filter(p=>annosFor(p.id).length).length} papers`;
-  const byPage=(a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created));
+  const byPage=(a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created));
   const card=a=>markQ(anCard(a,nf.view==='latest'&&nf.paper==='all',true));
   let body='';
   if(!uid)body='<div class="empty">Sign in to see your notes.</div>';
@@ -1669,7 +1771,11 @@ function renderNotesDb(){
   else{
     const groups=nf.paper==='all'?pids:[nf.paper];
     body=groups.map(pid=>{const p=paperById(pid)||{};const L=(per[pid]||[]).sort(byPage);
-      return `<section class="npaper"><header><h3>${esc(p.title||'Untitled paper')}</h3><span class="nc">${L.length}</span><button class="lnk" data-paper="${esc(pid)}">Open paper</button></header><div class="ncards">${L.map(card).join('')}</div></section>`}).join('')}
+      const pinned=L.filter(a=>a.pinned),rest=L.filter(a=>!a.pinned);
+      return `<section class="npaper" data-pid="${esc(pid)}"><header>${nf.rename===pid?`<input class="rn" id="rnIn" value="${esc(p.title||'')}" aria-label="Paper title"><button class="btn primary" data-rnsave="${esc(pid)}">Save</button><button class="btn" data-rncancel>Cancel</button>`:`<h3>${esc(p.title||'Untitled paper')}</h3><button class="iconlnk" data-rename="${esc(pid)}" title="Rename paper" aria-label="Rename paper">✎</button><span class="nc">${L.length}</span>`}</header>
+        <div class="ptools"><button class="lnk" data-paper="${esc(pid)}">Open paper</button><button class="lnk" data-sumadd="${esc(pid)}">＋ Summary</button><span class="exp">Export <button class="lnk" data-exp="csv" data-epid="${esc(pid)}">CSV</button><button class="lnk" data-exp="json" data-epid="${esc(pid)}">JSON</button></span></div>
+        ${nf.sum===pid?`<div class="sumbox"><textarea id="sumIn" rows="4" placeholder="A short summary of this paper: its main claim, the argument, and what you make of it.">${esc(nf.sumDraft||'')}</textarea><div class="row"><button class="btn" data-sumcancel>Cancel</button><button class="btn primary" data-sumsave="${esc(pid)}">Save and pin</button></div></div>`:''}
+        <div class="ncards">${pinned.length?`<div class="pgh">Pinned</div>${pinned.map(card).join('')}${rest.length?'<div class="pgh">Highlights &amp; notes</div>':''}`:''}${rest.map(card).join('')}</div></section>`}).join('')}
   const plist=`<button class="prow2${nf.paper==='all'?' on':''}" data-npick="all"><span class="pt">All papers</span><span class="pc">${base.length}</span></button>`+
     pids.map(pid=>{const p=paperById(pid)||{};const L=per[pid];const who=[...new Set(L.map(a=>a.by).filter(Boolean))];
       return `<button class="prow2${nf.paper===pid?' on':''}" data-npick="${esc(pid)}"><span class="pt">${esc(p.title||'Untitled paper')}</span><span class="pm">${who.map(w=>`<i class="wd k-${(PEOPLE.find(x=>x.id===w)||{}).ink||'green'}" title="${esc(personName(w))}"></i>`).join('')}<span class="pc">${L.length}</span></span></button>`}).join('');
@@ -1691,6 +1797,7 @@ function renderNotesDb(){
       </div>
     </div></div>`;
   if(focusId==='nq'){const q=$('#nq');q.focus();if(caret!==null)q.setSelectionRange(caret,caret)}
+  else if(focusId==='sumIn'||focusId==='rnIn'){const t=$('#'+focusId);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
   else if(focusId==='qText'){const t=$('#qText');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
 function notesAsText(){
   const by={};annos.forEach(a=>(by[a.paperId]=by[a.paperId]||[]).push(a));
@@ -1702,6 +1809,10 @@ document.addEventListener('submit',async e=>{if(e.target.id==='urlForm'){e.preve
   const m=await openFromUrl(v);alertMsg(m)}});
 document.addEventListener('click',e=>{
   if(e.target.closest('#rdClose')){closeReader();return}
+  if(e.target.closest('#buddyX')){if(R.pid)lsSet('rr-buddy-x-'+R.pid,'1');$('#buddy').hidden=true;return}
+  if(e.target.closest('#buddyOff')){lsSet('rr-buddy-off','1');$('#buddy').hidden=true;flash('Reading buddies hidden. Turn them back on from the PhD guide.');return}
+  if(e.target.closest('#buddyNext')){R.buddyIx=(R.buddyIx+1)%BUDDIES.length;paintBuddy();return}
+  if(e.target.closest('[data-buddyon]')){lsSet('rr-buddy-off','');flash('Reading buddies are back.');renderGuide();return}
   const sw=e.target.closest('.sw');if(sw){R.color=sw.dataset.col;document.querySelectorAll('.sw').forEach(b=>b.setAttribute('aria-pressed',b===sw));return}
   if(e.target.closest('#toolHl')){R.tool=!R.tool;$('#toolHl').setAttribute('aria-pressed',R.tool);return}
   if(e.target.closest('#toolNote')){R.composer={kind:'note'};renderSideRd();setTimeout(()=>$('#cmpText')&&$('#cmpText').focus(),20);return}
@@ -1723,6 +1834,14 @@ document.addEventListener('click',e=>{
   const hlEl=e.target.closest('#rdDoc [data-aid]');if(hlEl){focusAnno(hlEl.dataset.aid);return}
   const nt=e.target.closest('[data-nt]');if(nt){nf.type=nt.dataset.nt;renderNotesDb();return}
   const nw=e.target.closest('[data-nwho]');if(nw){nf.who=nw.dataset.nwho;renderNotesDb();return}
+  const pn=e.target.closest('[data-pin]');if(pn){const a=annos.find(x=>x.id===pn.dataset.pin);if(a){saveAnno({...a,pinned:!a.pinned}).then(()=>{if(st.tab==='notes')renderNotesDb();if(R.pid)renderSideRd()})}return}
+  const ex=e.target.closest('[data-exp]');if(ex){exportPaperNotes(ex.dataset.epid,ex.dataset.exp);return}
+  const rn=e.target.closest('[data-rename]');if(rn){nf.rename=rn.dataset.rename;renderNotesDb();setTimeout(()=>{const t=$('#rnIn');if(t){t.focus();t.select()}},20);return}
+  if(e.target.closest('[data-rncancel]')){nf.rename=null;renderNotesDb();return}
+  const rs=e.target.closest('[data-rnsave]');if(rs){renamePaper(rs.dataset.rnsave,$('#rnIn').value);return}
+  const sa=e.target.closest('[data-sumadd]');if(sa){nf.sum=sa.dataset.sumadd;nf.sumDraft='';renderNotesDb();setTimeout(()=>$('#sumIn')&&$('#sumIn').focus(),20);return}
+  if(e.target.closest('[data-sumcancel]')){nf.sum=null;nf.sumDraft='';renderNotesDb();return}
+  const ss=e.target.closest('[data-sumsave]');if(ss){const t=($('#sumIn').value||'').trim();if(!t)return;saveAnno({paperId:ss.dataset.sumsave,type:'note',isSummary:true,pinned:true,quote:'',note:t,page:null}).then(()=>{nf.sum=null;nf.sumDraft='';renderNotesDb()});return}
   const gj=e.target.closest('[data-gjump]');if(gj){e.preventDefault();const t=document.getElementById('g-'+gj.dataset.gjump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'});return}
   const nv=e.target.closest('[data-nview]');if(nv){nf.view=nv.dataset.nview;renderNotesDb();return}
   const npk=e.target.closest('[data-npick]');if(npk){nf.paper=npk.dataset.npick;renderNotesDb();const m=$('.nmain');if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'});return}
@@ -1741,6 +1860,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('input',e=>{
   if(e.target.id==='nq'){nf.q=e.target.value;renderNotesDb()}
   if(e.target.id==='cmpText'&&R.composer)R.composer.text=e.target.value;
+  if(e.target.id==='sumIn')nf.sumDraft=e.target.value;
   if(e.target.id==='qText')Q.text=e.target.value});
 document.addEventListener('change',e=>{
   if(e.target.id==='np'){nf.paper=e.target.value;renderNotesDb()}
