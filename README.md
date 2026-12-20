@@ -8,7 +8,8 @@ Live site: https://adicomingtocode.github.io/Animal-ethics-research-prep/
 
 - **Who you are:** the first time you open the site on a device, pick **Aditya** or **KS**. There's no sign-in. You can switch from the left menu.
 - **Where data lives:** the library, reading lists, statuses, highlights and notes are stored in the Firebase Realtime Database set in `index.html`. Search for `RR_DATABASE_URL`.
-- **PDFs** you drop into the reader stay on the device they were added on; they aren't uploaded. Pasted article text is shared.
+- **PDFs** dropped into the reader are shared too, once each device has opened the private library link (`…/#k=…`, which Aditya has; it isn't stored in this repository). Without it, PDFs stay on the device they were added on. Pasted article text is always shared.
+- **Titles:** paste a link with a DOI (most journal links) and the title, authors, journal and year are filled in from OpenAlex or Crossref.
 - **Voice notes** use the browser's speech recognition, so they work in Chrome and Edge but not in Safari or Firefox.
 
 ## One-time setup
@@ -20,12 +21,15 @@ Live site: https://adicomingtocode.github.io/Animal-ethics-research-prep/
 ```json
 {
   "rules": {
-    "$section": { ".read": true, ".write": true }
+    "$section": { ".read": true, ".write": true },
+    "files": {
+      "$file": { ".read": true, ".write": true }
+    }
   }
 }
 ```
 
-This opens each section (library, reading lists, comments, notes) while stopping anyone from reading or wiping the whole database in one go.
+This opens each section (library, reading lists, comments, notes) while stopping anyone from reading or wiping the whole database in one go. Shared PDFs under `files` can't be listed: each one can only be found with your private library link.
 
 ## Privacy
 

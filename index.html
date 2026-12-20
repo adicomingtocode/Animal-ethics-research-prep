@@ -236,6 +236,43 @@ textarea{font-family:Newsreader,serif;font-size:16px;resize:vertical}
 .quick .live{margin-left:auto;font-size:.85rem;color:var(--muted)}
 #qMic.rec,#cmpMic.rec{background:var(--pink);color:#fff;border-color:var(--pink)}
 
+/* highlights & notes panels */
+.fpanel{position:sticky;top:-18px;z-index:2;background:var(--surface);padding:2px 0 10px;margin-bottom:4px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.fpanel .side-h{margin:0}
+.fpanel .side-h h3{color:var(--ink);font:700 16px var(--ui)}
+.fseg{display:flex;gap:4px;flex-wrap:wrap}
+.fseg button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;font:600 13px var(--ui);padding:5px 10px;border-radius:999px;background:var(--chip);color:var(--ink)}
+.fseg button:hover{background:var(--line)}
+.fseg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.fseg button:focus-visible{outline:3px solid var(--blue);outline-offset:1px}
+.fseg button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.fseg button span{font-weight:500;opacity:.7}
+.pgh{font:700 12.5px var(--ui);color:var(--muted);margin:14px 0 4px;letter-spacing:.01em}
+.an{border:0;border-left:3px solid var(--pc,var(--line));border-radius:0;padding:4px 0 4px 12px;margin:8px 0;background:none;box-shadow:none}
+.an.p-aditya{--pc:var(--pink)}.an.p-ks{--pc:var(--blue)}
+.an .meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:12.5px var(--ui);color:var(--muted)}
+.an .meta .who{color:var(--ink);font-weight:700}
+.an .kd{display:inline-flex;align-items:center;gap:5px}.an .kd i{width:9px;height:9px;border-radius:2px}
+.an blockquote{margin:6px 0 0;padding:2px 0 2px 10px;border-left:3px solid var(--qc,var(--yellow));font-style:normal;color:var(--ink);cursor:pointer}
+.an blockquote.q-yellow{--qc:var(--yellow)}.an blockquote.q-pink{--qc:var(--pink)}.an blockquote.q-blue{--qc:var(--blue)}
+.an .txt{margin-top:6px}
+.an .acts{opacity:.0;transition:opacity .12s;margin-top:4px;display:flex;gap:12px}
+.an:hover .acts,.an:focus-within .acts{opacity:1}
+@media (hover:none){.an .acts{opacity:1}}
+mark.by-aditya,.hl>div.by-aditya{box-shadow:inset 0 -2.5px 0 var(--pink)}
+mark.by-ks,.hl>div.by-ks{box-shadow:inset 0 -2.5px 0 var(--blue)}
+.nfbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px) auto;gap:10px;align-items:center;margin:4px 0 18px}
+.nfbar input,.nfbar select{height:38px;border-radius:10px}
+.nfrow{grid-column:1/-1;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+details.ngroup{border:1px solid var(--line);border-radius:14px;background:var(--surface);margin:0 0 14px;padding:0}
+details.ngroup>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:14px 18px;font:600 17px/1.3 Newsreader,Georgia,serif}
+details.ngroup>summary::-webkit-details-marker{display:none}
+details.ngroup>summary::before{content:"▸";font-size:12px;color:var(--muted);transition:transform .12s}
+details.ngroup[open]>summary::before{transform:rotate(90deg)}
+details.ngroup .nt{flex:1;min-width:0}
+details.ngroup .nc{font:600 12px var(--ui);background:var(--chip);border-radius:999px;padding:2px 8px;color:var(--muted)}
+details.ngroup .ncards{padding:0 18px 12px}
+@media (max-width:700px){.nfbar{grid-template-columns:1fr}}
 /* comments */
 .ccount{font-weight:500;color:var(--muted);margin-left:4px}
 .cthread{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px}
@@ -396,7 +433,6 @@ main.wide .list{display:block}
       <button class="sw hl-pink" data-col="pink" aria-pressed="false" aria-label="Pink"></button>
       <button class="sw hl-blue" data-col="blue" aria-pressed="false" aria-label="Blue"></button>
     </span>
-    <select id="hlWho" class="hlwho" aria-label="Show highlights and notes from"><option value="all">Everyone’s highlights</option><option value="aditya">Aditya’s only</option><option value="ks">KS’s only</option></select>
     <button class="tool" id="toolNote" title="Write a note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Note</button>
     <button class="tool" id="toolVoice" title="Speak a note">
@@ -466,9 +502,7 @@ main.wide .list{display:block}
 #rrSignIn h2{font:700 26px var(--ui);margin:0 0 6px}#rrSignIn .err{color:var(--muted);font:14px var(--ui);margin-top:14px}
 #rrSignIn .who2{display:flex;gap:10px;justify-content:center;margin-top:16px}#rrSignIn .who2 .btn{padding:10px 26px;font-size:16px}
 .an .meta .byp{font-weight:700;color:var(--ink)}
-mark.by-aditya,.hl>div.by-aditya{box-shadow:inset 0 -2.5px 0 var(--pink)}
-mark.by-ks,.hl>div.by-ks{box-shadow:inset 0 -2.5px 0 var(--blue)}
-.hlwho{width:auto;height:34px;border-radius:8px;border:1px solid var(--line);font:500 13.5px var(--ui);padding:0 8px;background:var(--surface);color:var(--ink)}
+
 #rrDbMsg{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:90;background:#b4475e;color:#fff;font:500 14px var(--ui);padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 #rrDbMsg button{margin-left:8px;font:600 13px var(--ui);border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
 </style>
@@ -512,6 +546,12 @@ window.RR_STANDALONE = true;
     document.body ? show() : document.addEventListener('DOMContentLoaded', show);
   });
   window.rrSignOut = () => { lsSet('rr-person', null); location.reload(); };
+
+  /* ---------- private library link: #k=<key> is saved on this device, then removed from the address ---------- */
+  try {
+    const m = location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{16,})/);
+    if (m) { lsSet('rr-libkey', m[1]); history.replaceState(null, '', location.pathname + location.search + '#overview'); }
+  } catch (e) {}
 
   const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -621,6 +661,38 @@ window.RR_STANDALONE = true;
     return rtReady;
   }
 
+  /* ---------- shared PDFs: stored in the database in pieces, under an address only the private link can produce ---------- */
+  async function fileKey(paperId) {
+    const key = lsGet('rr-libkey');
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(key + ':' + paperId));
+    return Array.from(new Uint8Array(h)).slice(0, 20).map((b) => b.toString(16).padStart(2, '0')).join('');
+  }
+  const CHUNK = 512 * 1024;
+  const toB64 = (u8) => { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); };
+  const fromB64 = (b) => { const s = atob(b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+  if (useFirebase) window.rrFiles = {
+    hasKey: () => !!lsGet('rr-libkey'),
+    async put(paperId, buf, onProgress) {
+      const u8 = new Uint8Array(buf.slice ? buf.slice(0) : buf);
+      if (u8.length > 40 * 1024 * 1024) throw new Error('PDFs over 40 MB can’t be shared');
+      const db = await rtdb(), k = await fileKey(paperId), n = Math.ceil(u8.length / CHUNK);
+      for (let i = 0; i < n; i++) {
+        await db.doc('files/' + k + '/c/' + i).set({ d: toB64(u8.subarray(i * CHUNK, (i + 1) * CHUNK)) });
+        if (onProgress && n > 1) onProgress(Math.round(((i + 1) / n) * 100));
+      }
+      await db.doc('files/' + k).set({ chunks: n, size: u8.length, by: person || '', added: new Date().toISOString() });
+    },
+    async get(paperId) {
+      const db = await rtdb(), k = await fileKey(paperId);
+      const meta = await db.doc('files/' + k).get();
+      if (!meta.exists) return null;
+      const { chunks, size } = meta.data(), out = new Uint8Array(size);
+      let off = 0;
+      for (let i = 0; i < chunks; i++) { const c = await db.doc('files/' + k + '/c/' + i).get(); if (!c.exists) return null; const part = fromB64(c.data().d); out.set(part, off); off += part.length; }
+      return out.buffer;
+    },
+  };
+
   /* ---------- the page asks for what it needs by name ---------- */
   let local = null;
   window.claude = {
@@ -699,8 +771,8 @@ const KIND={paper:'Paper',book:'Book',report:'Report',preprint:'Preprint',post:'
 const STATUS=[['unread','Not started'],['toread','To read'],['reading','Reading'],['read','Read']];
 let db=null, items=[], prog={}, digests=DIGESTS;
 let uid=null, uroot=null, papers=[], annos=[], dict=null, notesReady=false;
-const R={pid:null,mode:null,pdf:null,tool:false,color:'yellow',page:1,composer:null,observer:null,renderToken:0};
-const nf={type:'all',paper:'all',q:''};
+const R={pid:null,mode:null,pdf:null,tool:false,color:'yellow',page:1,composer:null,observer:null,renderToken:0,showBy:'all',showType:'all'};
+const nf={type:'all',paper:'all',q:'',who:'all'};
 
 const KINK={paper:'blue',preprint:'blue',journal:'blue',book:'pink',debate:'pink',video:'pink',talk:'pink',report:'green',post:'green',podcast:'green',group:'green',thesis:'green',event:'yellow',question:'yellow'};
 const INKVAR={pink:'--pink',blue:'--blue',yellow:'--yellow',green:'--green',ink:'--ink'};
@@ -971,9 +1043,11 @@ $('#addForm').addEventListener('submit',async e=>{
 function openBulk(){const last=lsGet('rr-adder');document.querySelectorAll('#bulkForm input[name=by]').forEach(r=>r.checked=r.value===last);$('#bulkMsg').textContent='';$('#bulk').classList.add('on');setTimeout(()=>$('#bulkText').focus(),30)}
 function parseLine(line){
   const m=line.match(/https?:\/\/[^\s<>"]+/);let url=m?m[0].replace(/[).,;]+$/,''):'';
-  let title=(m?line.replace(m[0],''):line).replace(/^[\s\-–—•*\d.)]+/,'').replace(/[\s\-–—|:,]+$/,'').trim();
+  let rest=(m?line.replace(m[0],''):line).replace(/^[\s\-–—•*\d.)]+/,'').replace(/[\s\-–—|:,]+$/,'').trim();
+  if(!url){const d=doiOf(line);if(d&&line.trim().replace(/^doi:\s*/i,'').replace(/[).,;\/]+$/,'')===d){url='https://doi.org/'+d;rest=''}}
+  let title=rest;
   if(!title&&url){const h=hostOf(url);title=/doi\.org$/.test(h)?'DOI '+decodeURIComponent(new URL(url).pathname.slice(1)):titleFromUrl(url)}
-  return {title,url}}
+  return {title,url,derived:!rest}}
 $('#bulkForm').addEventListener('submit',async e=>{
   e.preventDefault();const msg=$('#bulkMsg');
   if(!db){msg.textContent='Saving is unavailable in this view.';return}
@@ -985,13 +1059,14 @@ $('#bulkForm').addEventListener('submit',async e=>{
   const tab=$('#bulkTab').value,toList=$('#bulkList').checked;
   const btn=$('#bulkSave');btn.disabled=true;let added=0,existing=0,failed=0;
   for(const line of lines){
-    const {title,url}=parseLine(line);if(!title){continue}
+    let {title,url,derived}=parseLine(line);if(!title){continue}
+    const meta=url?await lookupMeta(doiOf(url)):null;if(meta&&meta.title&&derived)title=meta.title;
     const n=url?normUrl(url):'';
     const dup=items.find(i=>(n&&i.url&&normUrl(i.url)===n)||String(i.title).trim().toLowerCase()===title.toLowerCase());
     try{
       let id;
       if(dup){id=dup.id;existing++}
-      else{const ref=await db.collection('items').add({kind:'paper',tab,area:tab==='mind'?'mind':'animal',title,url:safeUrl(url)||'',by:'',year:'',venue:'',tags:[],summary:'',thesis:false,
+      else{const ref=await db.collection('items').add({kind:'paper',tab,area:tab==='mind'?'mind':'animal',title,url:safeUrl(url)||'',by:(meta&&meta.by)||'',year:(meta&&meta.year)||'',venue:(meta&&meta.venue)||'',tags:[],summary:'',thesis:false,
           source:'Added by '+personName(by),addedBy:by,needsDetails:true,mine:true,added:new Date().toISOString()});id=ref.id;added++;
         await db.doc('progress/'+id).set({status:'toread',updated:new Date().toISOString()})}
       if(toList&&!isOn(by,id))toggleList(by,id,true);
@@ -1085,7 +1160,9 @@ const COLVAR={yellow:'var(--yellow)',pink:'var(--pink)',blue:'var(--blue)'};
 
 /* ---- PDFs stay on this device (IndexedDB) ---- */
 function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('radar-papers',1);r.onupgradeneeded=()=>r.result.createObjectStore('pdfs');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
-async function pdfPut(id,buf){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('pdfs','readwrite');t.objectStore('pdfs').put(buf,id);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch{return false}}
+async function pdfPutLocal(id,buf){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('pdfs','readwrite');t.objectStore('pdfs').put(buf,id);t.oncomplete=res;t.onerror=()=>rej(t.error)});return true}catch{return false}}
+async function pdfPut(id,buf){const ok=await pdfPutLocal(id,buf);if(window.rrFiles&&rrFiles.hasKey())sharePdf(id,buf);return ok}
+async function sharePdf(id,buf){try{await rrFiles.put(id,buf,pct=>flash('Sharing the PDF… '+pct+'%'));flash('PDF shared: the other person can open it without uploading.');savePaper(id,{sharedPdf:true})}catch(e){flash('Couldn’t share the PDF: '+(e&&e.message||'error'))}}
 async function pdfGet(id){try{const d=await idb();return await new Promise((res)=>{const t=d.transaction('pdfs','readonly');const r=t.objectStore('pdfs').get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}catch{return null}}
 
 /* ---- pdf.js, loaded only when a PDF is opened ---- */
@@ -1110,7 +1187,7 @@ async function savePaper(id,patch){
 async function saveAnno(a){
   if(!uroot)return;
   const id=a.id||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
-  const doc={...a,updated:nowISO()};delete doc.id;if(!doc.created)doc.created=doc.updated;if(!doc.by&&window.RR_PERSON)doc.by=window.RR_PERSON;
+  const doc={...a,updated:nowISO()};delete doc.id;if(!doc.created)doc.created=doc.updated;if(!doc.by&&me())doc.by=me();
   const i=annos.findIndex(x=>x.id===id);if(i>=0)annos[i]={id,...doc};else annos.push({id,...doc});
   await qWrite('a/'+id,()=>annosCol().doc(id).set(doc));
   savePaper(doc.paperId,{lastNote:doc.updated});
@@ -1125,7 +1202,30 @@ async function openFromUrl(raw){
   const it=itemForUrl(u);
   const id=it?('it-'+it.id):('u-'+hashStr(normUrl(u)));
   if(!paperById(id))await savePaper(id,{title:it?it.title:titleFromUrl(u),url:u,itemId:it?it.id:null,added:nowISO(),autoTitle:!it});
-  openReader(id);return ''}
+  openReader(id);if(!it){const d=doiOf(u);if(d)lookupMeta(d).then(m=>autoTitle(id,m))}return ''}
+function doiOf(u){let x=String(u||'');try{x=decodeURIComponent(x)}catch{}
+  const ax=x.match(/arxiv\.org\/(?:abs|pdf)\/(\d{4}\.\d{4,5})/i);if(ax)return '10.48550/arXiv.'+ax[1];
+  const m=x.match(/\b(10\.\d{4,9}\/[^\s?#"<>]+)/i);if(!m)return '';
+  return m[1].replace(/(\/(full|abstract|epdf|pdf|summary|meta|html))+\/?$/i,'').replace(/\.pdf$/i,'').replace(/[).,;\/]+$/,'')}
+const metaCache={};
+async function lookupMeta(doi){
+  if(!doi)return null;if(metaCache[doi]!==undefined)return metaCache[doi];
+  const get=async(url)=>{const c=new AbortController();const t=setTimeout(()=>c.abort(),7000);try{const r=await fetch(url,{signal:c.signal});return r.ok?await r.json():null}catch{return null}finally{clearTimeout(t)}};
+  const clean=t=>String(t||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+  let m=null;const oa=await get('https://api.openalex.org/works/doi:'+encodeURIComponent(doi).replace(/%2F/gi,'/')+'?mailto=research-radar@users.noreply.github.com');
+  if(oa&&oa.display_name)m={title:clean(oa.display_name),by:(oa.authorships||[]).slice(0,6).map(x=>x.author&&x.author.display_name).filter(Boolean).join(', '),year:oa.publication_year?String(oa.publication_year):'',venue:clean(oa.primary_location&&oa.primary_location.source&&oa.primary_location.source.display_name)};
+  if(!m){const cr=await get('https://api.crossref.org/works/'+encodeURIComponent(doi));const w=cr&&cr.message;
+    if(w&&(w.title||[])[0])m={title:clean(w.title[0]),by:(w.author||[]).slice(0,6).map(a=>[a.given,a.family].filter(Boolean).join(' ')).join(', '),year:String(((w.issued||{})['date-parts']||[[]])[0][0]||''),venue:clean((w['container-title']||[])[0])}}
+  if(m)m.doi=doi;metaCache[doi]=m;return m}
+async function autoTitle(id,meta){
+  const p=paperById(id);if(!p||!p.autoTitle||!meta||!meta.title)return;
+  await savePaper(id,{title:meta.title,autoTitle:false,by:meta.by||'',year:meta.year||'',venue:meta.venue||''});
+  if(R.pid===id){$('#rdTitle').value=meta.title}if(st.tab==='overview')renderOverview()}
+async function pdfTitle(id,pdf){
+  const p=paperById(id);if(!p||!p.autoTitle)return;
+  try{const md=await pdf.getMetadata();const t=String(md&&md.info&&md.info.Title||'').trim();
+    if(t.length>8&&t.length<300&&!/^(microsoft word|untitled|document\d*|\S+\.(docx?|pdf|tex))/i.test(t)){await autoTitle(id,{title:t});return}}catch{}
+  try{const pg=await pdf.getPage(1);const tc=await pg.getTextContent();const txt=tc.items.map(i=>i.str).join(' ');const doi=doiOf(txt);if(doi)await autoTitle(id,await lookupMeta(doi))}catch{}}
 function titleFromUrl(u){try{const x=new URL(u);const last=decodeURIComponent(x.pathname.split('/').filter(Boolean).pop()||x.hostname).replace(/\.(pdf|html?)$/i,'').replace(/[-_]+/g,' ');return last.length>3?last:x.hostname}catch{return 'Untitled paper'}}
 async function openFromItem(itemId){
   const it=items.find(i=>i.id===itemId);if(!it)return;
@@ -1191,6 +1291,7 @@ async function loadDoc(buf){
   const p=paperById(R.pid)||{};const doc=$('#rdDoc');R.renderToken++;const tok=R.renderToken;R.mode=null;R.pdf=null;
   if(p.mode==='text'){const t=await getText(R.pid);if(t){renderArticle(t);return}}
   if(!buf)buf=await pdfGet(R.pid);
+  if(!buf&&window.rrFiles&&rrFiles.hasKey()&&p.sharedPdf){doc.innerHTML='<p class="rd-msg" style="text-align:center">Fetching the shared PDF…</p>';try{buf=await rrFiles.get(R.pid)}catch{buf=null}if(buf)pdfPutLocal(R.pid,buf)}
   if(tok!==R.renderToken)return;
   if(buf){return renderPdf(buf,tok)}
   doc.innerHTML=emptyDoc(p)}
@@ -1203,6 +1304,7 @@ function emptyDoc(p){
     <div class="pastezone" id="rdPasteZone" contenteditable="true" role="textbox" aria-label="Paste the paper here" data-ph="Paste the paper here"></div>
     <div class="dropzone" id="rdDrop" tabindex="0" role="button">Or drop a PDF or a saved web page (.html), or click to choose one</div>
     <p class="rd-msg" id="rdDocMsg" aria-live="polite"></p>
+    ${window.rrFiles&&!rrFiles.hasKey()?'<p class="rd-msg"><b>To share PDFs</b> with each other, open your private library link once on this device (Aditya has it).</p>':''}
     <p class="rd-msg">PDFs stay on this device. Pasted text, highlights and notes are shared between Aditya and KS. PDFs stay on the device they were added on.</p>
     ${annosFor(R.pid).length?`<p class="rd-msg" style="margin-top:18px">Your ${annosFor(R.pid).length} saved notes are on the right. Highlights reappear once the same PDF or text is added.</p>`:''}</div>`}
 
@@ -1225,7 +1327,7 @@ function paintText(){
     A.forEach(a=>a.segs.forEach(s=>{if(s.pi===pi&&s.e>s.s)segs.push({...s,aid:a.id,c:a.color||'yellow',by:a.by||''})}));
     if(!segs.length){el.textContent=txt;return}
     const cuts=[...new Set([0,txt.length,...segs.flatMap(s=>[Math.max(0,s.s),Math.min(txt.length,s.e)])])].sort((a,b)=>a-b);
-    let h='';for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];if(b<=a)continue;const cov=segs.find(s=>s.s<=a&&s.e>=b);const piece=esc(txt.slice(a,b));h+=cov?`<mark class="hl-${cov.c} by-${esc(cov.by)}" data-aid="${esc(cov.aid)}" title="${cov.by?esc(personName(cov.by))+'’s highlight':''}">${piece}</mark>`:piece}
+    let h='';for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];if(b<=a)continue;const cov=segs.find(s=>s.s<=a&&s.e>=b);const piece=esc(txt.slice(a,b));h+=cov?`<mark class="hl-${cov.c}${cov.by?' by-'+esc(cov.by):''}" data-aid="${esc(cov.aid)}"${cov.by?` title="${esc(personName(cov.by))}’s highlight"`:''}>${piece}</mark>`:piece}
     el.innerHTML=h})}
 
 /* pdf mode */
@@ -1234,7 +1336,7 @@ async function renderPdf(buf,tok){
   let lib;try{lib=await loadPdfjs()}catch{doc.innerHTML='<div class="rd-empty"><h3>The PDF viewer couldn’t load</h3><p>Check your connection and try again.</p></div>';return}
   let pdf;try{pdf=await lib.getDocument({data:new Uint8Array(buf.slice?buf.slice(0):buf)}).promise}catch{doc.innerHTML=emptyDoc(paperById(R.pid)||{})+'';const d=$('#rdDrop');if(d)d.textContent='That file couldn’t be opened as a PDF. Try another.';return}
   if(tok!==R.renderToken)return;
-  R.mode='pdf';R.pdf=pdf;
+  R.mode='pdf';R.pdf=pdf;pdfTitle(R.pid,pdf);
   const avail=Math.min(doc.clientWidth-44,980);
   const first=await pdf.getPage(1);const v1=first.getViewport({scale:1});const scale=Math.max(.6,avail/v1.width);
   R.scale=scale;
@@ -1308,7 +1410,8 @@ function showPop(){
 /* ---- sidebar for one paper ---- */
 function renderSideRd(){
   if(!R.pid)return;const side=$('#rdSide');
-  const A=annosFor(R.pid).filter(showA).sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
+  const all=annosFor(R.pid),byP=all.filter(showA);
+  const A=byP.filter(a=>typeOk(a,R.showType)).sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
   const C=R.composer;let cmp='';
   if(C){const att=C.attach&&annos.find(a=>a.id===C.attach);
     cmp=`<div class="composer"><div class="side-h"><h3>${C.kind==='voice'?'Voice note':'Note'}</h3><span>${R.mode==='pdf'?'page '+R.page:''}</span></div>
@@ -1317,15 +1420,21 @@ function renderSideRd(){
       ${C.kind==='voice'?'<div class="partial" id="cmpPartial"></div>':''}
       <div class="row">${C.kind==='voice'?`<span class="live" id="cmpLive"></span><button class="btn" id="cmpMic">${dict&&dict.active()&&VT==='cmp'?'■ Stop':'Start talking'}</button>`:''}
         <button class="btn" id="cmpCancel">Cancel</button><button class="btn primary" id="cmpSave">Save note</button></div></div>`}
-  side.innerHTML=`<div class="side-h"><h3>Notes on this paper</h3><span>${A.length}</span></div>${cmp}
-    ${A.length?A.map(a=>anCard(a,false)).join(''):(C?'':'<p class="rd-msg">Select text to highlight it; double-click a highlight to remove it. Use Note and Voice note above for your own thoughts. Everything you save also appears under “My notes” on the home page.</p>')}`;
+  const nH=byP.filter(a=>a.type==='highlight').length,nN=byP.length-nH;let lastPg=null;
+  const list=A.map(a=>{let h='';if(R.mode==='pdf'&&a.page&&a.page!==lastPg){h=`<div class="pgh">Page ${a.page}</div>`;lastPg=a.page}else if(R.mode==='pdf'&&!a.page&&lastPg!=='x'){h='<div class="pgh">General</div>';lastPg='x'}return h+anCard(a,false)}).join('');
+  side.innerHTML=`<div class="fpanel"><div class="side-h"><h3>Highlights &amp; notes</h3><span>${all.length}</span></div>
+      ${all.some(a=>a.by)?segHtml('data-fwho',R.showBy||'all',personOpts(all)):''}
+      ${segHtml('data-ftype',R.showType,[['all','All',byP.length],['highlight','Highlights',nH],['note','Notes',nN]])}</div>${cmp}
+    ${A.length?list:(C?'':all.length?'<p class="rd-msg">Nothing matches these filters.</p>':'<p class="rd-msg">Select text to highlight it; double-click your highlight to remove it. Use Note and Voice note above for your own thoughts. Everything also appears under “My notes” on the home page.</p>')}`;
   if(C&&C.kind==='voice')syncMic()}
-function anCard(a,withPaper){
-  const p=paperById(a.paperId)||{};
-  return `<div class="an" data-aid="${esc(a.id)}"><div class="meta"><span class="kindtag ${TYPE_CLS[a.type]||''}">${TYPE_LABEL[a.type]||'Note'}</span>${a.type==='highlight'?`<span class="dot" style="background:${COLVAR[a.color]||COLVAR.yellow}"></span>`:''}${a.page?`<span>p. ${a.page}</span>`:''}<span>${fmtDate(a.created)}</span>${a.by?`<span class="byp">${esc(personName(a.by))}</span>`:''}${withPaper?`<span>· ${esc(p.title||'Untitled paper')}</span>`:''}</div>
-    ${a.quote?`<blockquote data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">${esc(a.quote)}</blockquote>`:''}
+function anCard(a,withPaper,inDb){
+  const p=paperById(a.paperId)||{};const P=PEOPLE.find(x=>x.id===a.by);
+  const kind=a.type==='highlight'?`<span class="kd"><i style="background:${COLVAR[a.color]||COLVAR.yellow}"></i>Highlight</span>`:a.type==='voice'?'<span class="kd">Voice note</span>':'<span class="kd">Note</span>';
+  return `<div class="an${P?' p-'+P.id:''}" data-aid="${esc(a.id)}">
+    <div class="meta">${P?`<b class="who">${esc(P.name)}</b>`:''}${kind}${a.page?`<span>p. ${a.page}</span>`:''}<span class="dt">${fmtDate(a.created)}</span></div>
+    ${a.quote?`<blockquote class="q-${esc(a.color||'yellow')}" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">${esc(a.quote)}</blockquote>`:''}
     ${a.note?`<div class="txt">${esc(a.note)}</div>`:''}
-    <div class="acts">${withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:(mineA(a)?`<button class="lnk" data-edit="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button>`:'')}${mineA(a)?`<button class="lnk danger" data-del="${esc(a.id)}">Delete</button>`:''}</div></div>`}
+    <div class="acts">${inDb||withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:''}${mineA(a)?`<button class="lnk" ${inDb?'data-jumpedit':'data-edit'}="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button><button class="lnk danger" data-del="${esc(a.id)}">Delete</button>`:''}</div></div>`}
 function focusAnno(aid){
   const a=annos.find(x=>x.id===aid);if(!a)return;
   const card=document.querySelector(`#rdSide .an[data-aid="${CSS.escape(aid)}"]`);if(card){card.scrollIntoView({block:'nearest'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1400)}
@@ -1412,7 +1521,9 @@ function readBox(){
 function renderNotesDb(){
   $('#main').classList.add('wide');
   let A=[...annos];
-  if(nf.type!=='all')A=A.filter(a=>a.type===nf.type);
+  if(nf.who!=='all')A=A.filter(a=>a.by===nf.who);
+  const nTotal=A.length,nHl=A.filter(a=>a.type==='highlight').length;
+  if(nf.type!=='all')A=A.filter(a=>typeOk(a,nf.type));
   if(nf.paper!=='all')A=A.filter(a=>a.paperId===nf.paper);
   if(nf.q){const q=nf.q.toLowerCase();A=A.filter(a=>[a.quote,a.note,(paperById(a.paperId)||{}).title].join(' ').toLowerCase().includes(q))}
   const by={};A.forEach(a=>(by[a.paperId]=by[a.paperId]||[]).push(a));
@@ -1420,14 +1531,15 @@ function renderNotesDb(){
   const qFocused=document.activeElement?.id==='nq';
   $('#count').textContent=`${annos.length} highlights and notes across ${papers.length} papers`;
   $('#list').innerHTML=`<div class="notes-db">${quickBox()}
-    <div class="toolbar" style="gap:8px">
-      <input type="search" id="nq" placeholder="Search your notes…" value="${esc(nf.q)}" style="max-width:320px">
-      <div class="chips">${[['all','All'],['highlight','Highlights'],['note','Notes'],['voice','Voice notes']].map(([v,l])=>`<button class="chip" data-nt="${v}" aria-pressed="${nf.type===v}">${l}</button>`).join('')}</div>
-      <select id="np" style="max-width:280px" aria-label="Paper"><option value="all">All papers</option>${papers.map(p=>`<option value="${esc(p.id)}"${nf.paper===p.id?' selected':''}>${esc(p.title||'Untitled paper')}</option>`).join('')}</select>
-      <button class="btn" id="copyMd" style="margin-left:auto">Copy as text</button></div>
+    <div class="nfbar">
+      <input type="search" id="nq" placeholder="Search highlights and notes…" value="${esc(nf.q)}">
+      <select id="np" aria-label="Paper"><option value="all">All papers</option>${papers.map(p=>`<option value="${esc(p.id)}"${nf.paper===p.id?' selected':''}>${esc((p.title||'Untitled paper').slice(0,70))}</option>`).join('')}</select>
+      <button class="btn" id="copyMd">Copy as text</button>
+      <div class="nfrow">${sharedNotes()?segHtml('data-nwho',nf.who,personOpts(annos)):''}
+      ${segHtml('data-nt',nf.type,[['all','All',nTotal],['highlight','Highlights',nHl],['note','Notes',nTotal-nHl]])}</div></div>
     ${!uid?'<div class="empty">Sign in to claude.ai to see your notes.</div>':!annos.length?'<div class="empty">No notes yet. Open a paper from the Overview and start highlighting.</div>':!A.length?'<div class="empty">No notes match.</div>':
       order.map(pid=>{const p=paperById(pid)||{};const L=by[pid].sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
-        return `<section class="ngroup"><h3>${esc(p.title||'Untitled paper')} <button class="lnk" data-paper="${esc(pid)}">Open paper</button></h3>${L.map(a=>anCard(a,false).replace('data-edit=','data-jumpedit=')).join('')}</section>`}).join('')}</div>`;
+        return `<details class="ngroup" open><summary><span class="nt">${esc(p.title||'Untitled paper')}</span><span class="nc">${L.length}</span><button class="lnk" data-paper="${esc(pid)}">Open paper</button></summary><div class="ncards">${L.map(a=>anCard(a,false,true)).join('')}</div></details>`}).join('')}</div>`;
   if(document.activeElement===document.body&&window.__qf){const t=$('#qText');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
   if(qFocused){const q=$('#nq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
 function notesAsText(){
@@ -1457,9 +1569,12 @@ document.addEventListener('click',e=>{
   const ed=e.target.closest('[data-edit]');if(ed){const a=annos.find(x=>x.id===ed.dataset.edit);R.composer={kind:'note',edit:a.id,text:a.note||''};renderSideRd();setTimeout(()=>$('#cmpText')&&$('#cmpText').focus(),20);return}
   const del=e.target.closest('[data-del]');if(del){if(del.dataset.confirm){deleteAnno(del.dataset.del).then(()=>{repaint();if(R.pid)renderSideRd();if(st.tab==='notes')renderNotesDb()})}else{del.dataset.confirm='1';del.textContent='Click again to delete'}return}
   const jp=e.target.closest('[data-jump],[data-jumpedit]');if(jp){const aid=jp.dataset.jump||jp.dataset.jumpedit;const a=annos.find(x=>x.id===aid);if(!a)return;if(R.pid===a.paperId){focusAnno(aid)}else openReader(a.paperId,aid);if(jp.dataset.jumpedit){R.composer={kind:'note',edit:aid,text:a.note||''};renderSideRd()}return}
-  const pp=e.target.closest('[data-paper]');if(pp&&!e.target.closest('#rd')){openReader(pp.dataset.paper);return}
+  const pp=e.target.closest('[data-paper]');if(pp&&!e.target.closest('#rd')){e.preventDefault();openReader(pp.dataset.paper);return}
   const hlEl=e.target.closest('#rdDoc [data-aid]');if(hlEl){focusAnno(hlEl.dataset.aid);return}
   const nt=e.target.closest('[data-nt]');if(nt){nf.type=nt.dataset.nt;renderNotesDb();return}
+  const nw=e.target.closest('[data-nwho]');if(nw){nf.who=nw.dataset.nwho;renderNotesDb();return}
+  const fw=e.target.closest('[data-fwho]');if(fw){R.showBy=fw.dataset.fwho;repaint();renderSideRd();return}
+  const ft=e.target.closest('[data-ftype]');if(ft){R.showType=ft.dataset.ftype;renderSideRd();return}
   if(e.target.closest('#copyMd')){navigator.clipboard.writeText(notesAsText()).then(()=>{e.target.textContent='Copied'},()=>{e.target.textContent='Couldn’t copy'});return}
   const rr=e.target.closest('#readItem');if(rr){const it=items.find(i=>i.id===rr.dataset.item);
     if(it&&needsSource('it-'+it.id)&&openSourceTab(it.url))R.autoOpened=true;
@@ -1475,7 +1590,6 @@ document.addEventListener('input',e=>{
   if(e.target.id==='qText')Q.text=e.target.value});
 document.addEventListener('change',e=>{
   if(e.target.id==='np'){nf.paper=e.target.value;renderNotesDb()}
-  if(e.target.id==='hlWho'){R.showBy=e.target.value;repaint();renderSideRd()}
   if(e.target.id==='importFile'){const f=e.target.files[0];e.target.value='';if(f)importAll(f)}
   if(e.target.id==='qPaper')Q.paper=e.target.value;
   if(e.target.id==='rdTitle'&&R.pid){savePaper(R.pid,{title:e.target.value.trim()||'Untitled paper'})}
@@ -1500,15 +1614,17 @@ document.addEventListener('paste',e=>{
   (async()=>{if(res.title&&p.autoTitle&&res.title.length<300){await savePaper(R.pid,{title:res.title,autoTitle:false});$('#rdTitle').value=res.title}
     await useText(res.text)})()});
 /* double-click a highlight to remove it (a note on it is kept as a note) */
-const mineA=a=>!a.by||a.by===window.RR_PERSON;
+const mineA=a=>!a.by||a.by===me();
 const showA=a=>!R.showBy||R.showBy==='all'||a.by===R.showBy;
+const typeOk=(a,t)=>t==='all'||(t==='note'?a.type!=='highlight':a.type===t);
+const sharedNotes=()=>annos.some(a=>a.by);
+function segHtml(attr,cur,opts){return `<div class="fseg" role="group">${opts.map(([v,l,n,ink])=>`<button type="button" ${attr}="${v}" aria-pressed="${cur===v}"${ink?` style="--c:var(--${ink})"`:''}>${ink?'<i></i>':''}${l}${n!==undefined?`<span>${n}</span>`:''}</button>`).join('')}</div>`}
+function personOpts(list){return [['all','Everyone',undefined,null],...PEOPLE.map(p=>[p.id,p.name,list.filter(a=>a.by===p.id).length,p.ink])]}
 function hitAnno(e){
-  return hitAnno0(e,x=>showA(x))}
-function hitAnno0(e,ok){
   const m=e.target.closest&&e.target.closest('#article mark[data-aid]');if(m)return annos.find(a=>a.id===m.dataset.aid);
   const pg=e.target.closest&&e.target.closest('#pages .pg');if(!pg)return null;
   const b=pg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,n=+pg.dataset.page;
-  return annosFor(R.pid).filter(a=>a.rects&&ok(a)).reverse().find(a=>a.rects.some(r=>r.p===n&&x>=r.x-.003&&x<=r.x+r.w+.003&&y>=r.y-.003&&y<=r.y+r.h+.003))||null}
+  return annosFor(R.pid).filter(a=>a.rects&&showA(a)).reverse().find(a=>a.rects.some(r=>r.p===n&&x>=r.x-.003&&x<=r.x+r.w+.003&&y>=r.y-.003&&y<=r.y+r.h+.003))||null}
 async function removeHighlight(a){
   const before={...a};
   if((a.note||'').trim()){await saveAnno({...a,type:'note',rects:null,segs:null})}else{await deleteAnno(a.id)}
@@ -1516,7 +1632,7 @@ async function removeHighlight(a){
   flash('Highlight removed',async()=>{await saveAnno(before);repaint();renderSideRd()})}
 document.addEventListener('mouseup',e=>{
   if(!R.pid||e.target.closest('#selpop'))return;
-  if(e.detail===2&&e.target.closest&&e.target.closest('#rdDoc')){const a=hitAnno(e);if(a&&a.type==='highlight'){getSelection().removeAllRanges();hidePop();if(!mineA(a)){flash(personName(a.by)+'’s highlight — only '+personName(a.by)+' can remove it.');return}removeHighlight(a);return}}
+  if(e.detail===2&&e.target.closest&&e.target.closest('#rdDoc')){const a=hitAnno(e);if(a&&a.type==='highlight'){getSelection().removeAllRanges();hidePop();if(!mineA(a)){flash(personName(a.by)+'’s highlight: only '+personName(a.by)+' can remove it.');return}removeHighlight(a);return}}
   if(e.detail>2)return;
   setTimeout(()=>{const c=getSelection();if(!c||c.isCollapsed||!$('#rdDoc').contains(c.anchorNode)){hidePop();return}
     if(R.tool)makeHighlight(false);else showPop()},10)});
