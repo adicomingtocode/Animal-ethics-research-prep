@@ -273,6 +273,43 @@ details.ngroup .nt{flex:1;min-width:0}
 details.ngroup .nc{font:600 12px var(--ui);background:var(--chip);border-radius:999px;padding:2px 8px;color:var(--muted)}
 details.ngroup .ncards{padding:0 18px 12px}
 @media (max-width:700px){.nfbar{grid-template-columns:1fr}}
+/* My notes */
+.notes-db2{display:flex;flex-direction:column;gap:14px}
+.nbar{position:sticky;top:60px;z-index:5;background:var(--paper);display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.nbar input[type=search]{flex:1 1 260px;min-width:200px;height:38px;border-radius:19px;padding:0 16px}
+.ncols{display:grid;grid-template-columns:290px minmax(0,1fr);gap:26px;align-items:start}
+.nplist{position:sticky;top:130px;max-height:calc(100vh - 150px);overflow:auto;display:flex;flex-direction:column;gap:2px;padding-right:4px}
+.prow2{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:9px 12px;border-radius:10px;font:500 14px/1.35 var(--ui);color:var(--ink)}
+.prow2:hover{background:var(--hover)}
+.prow2.on{background:var(--chip);font-weight:700}
+.prow2:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.prow2 .pt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.prow2 .pm{display:flex;align-items:center;gap:4px;flex:none}
+.prow2 .wd{width:8px;height:8px;border-radius:50%;background:var(--k)}
+.prow2 .pc{font:600 12px var(--ui);color:var(--muted);min-width:18px;text-align:right}
+.nmain{min-width:0}
+.npsel{display:none;margin-bottom:12px}
+.qwrap{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin-bottom:16px}
+.qwrap>summary{list-style:none;cursor:pointer;padding:10px 14px;font:600 14.5px var(--ui);color:var(--ink)}
+.qwrap>summary::-webkit-details-marker{display:none}
+.qwrap>summary span{font-weight:400;color:var(--muted);margin-left:6px}
+.qwrap .quick{border:0;margin:0;padding:0 14px 14px}
+.qwrap .quick .side-h{display:none}
+.npaper{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:16px}
+.npaper header{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}
+.npaper h3{flex:1;min-width:0;margin:0;font:600 18px/1.3 Newsreader,Georgia,serif}
+.npaper .nc,.tlp+.an .nc{font:600 12px var(--ui);background:var(--chip);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.npaper .ncards{padding:0 18px 10px}
+.notes-db2 .an blockquote{display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+.dayh{font:700 13px var(--ui);color:var(--muted);margin:18px 0 4px}
+.dayh:first-child{margin-top:0}
+.tl{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 14px 4px;margin-bottom:10px}
+.tlp{all:unset;cursor:pointer;font:600 14px/1.3 Newsreader,Georgia,serif;color:var(--blue)}
+.tlp:hover{text-decoration:underline}
+.tl .an{margin:4px 0}
+mark.sq{background:color-mix(in srgb,var(--yellow) 60%,transparent);color:inherit;border-radius:2px}
+@media (max-width:860px){.ncols{grid-template-columns:1fr}.nplist{display:none}.npsel{display:block}.nbar{position:static}}
+.notes-db2 .an .acts{margin-top:2px}
 /* comments */
 .ccount{font-weight:500;color:var(--muted);margin-left:4px}
 .cthread{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px}
@@ -778,7 +815,7 @@ const STATUS=[['unread','Not started'],['toread','To read'],['reading','Reading'
 let db=null, items=[], prog={}, digests=DIGESTS;
 let uid=null, uroot=null, papers=[], annos=[], dict=null, notesReady=false;
 const R={pid:null,mode:null,pdf:null,tool:false,color:'yellow',page:1,composer:null,observer:null,renderToken:0,showBy:'all',showType:'all'};
-const nf={type:'all',paper:'all',q:'',who:'all'};
+const nf={type:'all',paper:'all',q:'',who:'all',view:'paper',qOpen:false};
 
 const KINK={paper:'blue',preprint:'blue',journal:'blue',book:'pink',debate:'pink',video:'pink',talk:'pink',report:'green',post:'green',podcast:'green',group:'green',thesis:'green',event:'yellow',question:'yellow'};
 const INKVAR={pink:'--pink',blue:'--blue',yellow:'--yellow',green:'--green',ink:'--ink'};
@@ -1525,30 +1562,64 @@ function readBox(){
     <p class="rd-msg" id="homeMsg" style="margin-top:8px">${uid?'':'Sign in to claude.ai to save highlights and notes.'}</p></div>
     <div class="paperlist"><h3>Your papers</h3>${recent.length?recent.map(p=>`<button class="prow" data-paper="${esc(p.id)}"><b>${esc(p.title||'Untitled paper')}</b><span>${annosFor(p.id).length} notes</span></button>`).join(''):'<p class="rd-msg">Papers you open will appear here.</p>'}
     ${papers.length?`<p style="margin-top:10px"><a href="#notes">All notes (${annos.length})</a></p>`:''}</div>${quickBox()}</section>`}
+function markQ(html){
+  if(!nf.q||nf.q.trim().length<2)return html;
+  const q=esc(nf.q.trim()).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  return html.replace(/(<[^>]*>)|([^<]+)/g,(m,tag,txt)=>tag?tag:txt.replace(new RegExp('('+q+')','gi'),'<mark class="sq">$1</mark>'))}
+function dayLabel(t){const d=new Date(t),n=new Date();const k=x=>x.toDateString();const y=new Date(n);y.setDate(n.getDate()-1);
+  if(isNaN(d))return 'Earlier';if(k(d)===k(n))return 'Today';if(k(d)===k(y))return 'Yesterday';
+  return d.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
 function renderNotesDb(){
   $('#main').classList.add('wide');
-  let A=[...annos];
-  if(nf.who!=='all')A=A.filter(a=>a.by===nf.who);
-  const nTotal=A.length,nHl=A.filter(a=>a.type==='highlight').length;
-  if(nf.type!=='all')A=A.filter(a=>typeOk(a,nf.type));
-  if(nf.paper!=='all')A=A.filter(a=>a.paperId===nf.paper);
-  if(nf.q){const q=nf.q.toLowerCase();A=A.filter(a=>[a.quote,a.note,(paperById(a.paperId)||{}).title].join(' ').toLowerCase().includes(q))}
-  const by={};A.forEach(a=>(by[a.paperId]=by[a.paperId]||[]).push(a));
-  const order=Object.keys(by).sort((x,y)=>String(by[y].map(a=>a.updated).sort().pop()).localeCompare(String(by[x].map(a=>a.updated).sort().pop())));
-  const qFocused=document.activeElement?.id==='nq';
-  $('#count').textContent=`${annos.length} highlights and notes across ${papers.length} papers`;
-  $('#list').innerHTML=`<div class="notes-db">${quickBox()}
-    <div class="nfbar">
-      <input type="search" id="nq" placeholder="Search highlights and notes…" value="${esc(nf.q)}">
-      <select id="np" aria-label="Paper"><option value="all">All papers</option>${papers.map(p=>`<option value="${esc(p.id)}"${nf.paper===p.id?' selected':''}>${esc((p.title||'Untitled paper').slice(0,70))}</option>`).join('')}</select>
-      <button class="btn" id="copyMd">Copy as text</button>
-      <div class="nfrow">${sharedNotes()?segHtml('data-nwho',nf.who,personOpts(annos)):''}
-      ${segHtml('data-nt',nf.type,[['all','All',nTotal],['highlight','Highlights',nHl],['note','Notes',nTotal-nHl]])}</div></div>
-    ${!uid?'<div class="empty">Sign in to claude.ai to see your notes.</div>':!annos.length?'<div class="empty">No notes yet. Open a paper from the Overview and start highlighting.</div>':!A.length?'<div class="empty">No notes match.</div>':
-      order.map(pid=>{const p=paperById(pid)||{};const L=by[pid].sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
-        return `<details class="ngroup" open><summary><span class="nt">${esc(p.title||'Untitled paper')}</span><span class="nc">${L.length}</span><button class="lnk" data-paper="${esc(pid)}">Open paper</button></summary><div class="ncards">${L.map(a=>anCard(a,false,true)).join('')}</div></details>`}).join('')}</div>`;
-  if(document.activeElement===document.body&&window.__qf){const t=$('#qText');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
-  if(qFocused){const q=$('#nq');q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+  const focusId=document.activeElement&&document.activeElement.id;
+  const caret=focusId==='nq'?document.activeElement.selectionStart:null;
+  // filters other than the paper choice, so the papers list can show counts
+  let base=[...annos];
+  if(nf.who!=='all')base=base.filter(a=>a.by===nf.who);
+  if(nf.type!=='all')base=base.filter(a=>typeOk(a,nf.type));
+  if(nf.q){const q=nf.q.toLowerCase();base=base.filter(a=>[a.quote,a.note,(paperById(a.paperId)||{}).title].join(' ').toLowerCase().includes(q))}
+  const per={};base.forEach(a=>(per[a.paperId]=per[a.paperId]||[]).push(a));
+  const lastOf=L=>L.map(a=>a.updated||a.created||'').sort().pop()||'';
+  const pids=Object.keys(per).sort((x,y)=>lastOf(per[y]).localeCompare(lastOf(per[x])));
+  if(nf.paper!=='all'&&!per[nf.paper]&&!paperById(nf.paper))nf.paper='all';
+  const A=nf.paper==='all'?base:(per[nf.paper]||[]);
+  const nAll=annos.length,shared=sharedNotes();
+  $('#count').textContent=`${nAll} highlight${nAll===1?'':'s'} and notes across ${papers.filter(p=>annosFor(p.id).length).length} papers`;
+  const byPage=(a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created));
+  const card=a=>markQ(anCard(a,nf.view==='latest'&&nf.paper==='all',true));
+  let body='';
+  if(!uid)body='<div class="empty">Sign in to see your notes.</div>';
+  else if(!nAll)body='<div class="empty">No highlights or notes yet. Open a paper with “Read &amp; annotate” and start highlighting.</div>';
+  else if(!A.length)body='<div class="empty">Nothing matches these filters.</div>';
+  else if(nf.view==='latest'){
+    const L=[...A].sort((a,b)=>String(b.created||'').localeCompare(String(a.created||'')));let cur='';
+    body=L.map(a=>{const d=dayLabel(a.created);const h=d!==cur?`<div class="dayh">${esc(d)}</div>`:'';cur=d;return h+`<div class="tl">${nf.paper==='all'?`<button class="tlp" data-npick="${esc(a.paperId)}">${esc((paperById(a.paperId)||{}).title||'Untitled paper')}</button>`:''}${card(a)}</div>`}).join('')}
+  else{
+    const groups=nf.paper==='all'?pids:[nf.paper];
+    body=groups.map(pid=>{const p=paperById(pid)||{};const L=(per[pid]||[]).sort(byPage);
+      return `<section class="npaper"><header><h3>${esc(p.title||'Untitled paper')}</h3><span class="nc">${L.length}</span><button class="lnk" data-paper="${esc(pid)}">Open paper</button></header><div class="ncards">${L.map(card).join('')}</div></section>`}).join('')}
+  const plist=`<button class="prow2${nf.paper==='all'?' on':''}" data-npick="all"><span class="pt">All papers</span><span class="pc">${base.length}</span></button>`+
+    pids.map(pid=>{const p=paperById(pid)||{};const L=per[pid];const who=[...new Set(L.map(a=>a.by).filter(Boolean))];
+      return `<button class="prow2${nf.paper===pid?' on':''}" data-npick="${esc(pid)}"><span class="pt">${esc(p.title||'Untitled paper')}</span><span class="pm">${who.map(w=>`<i class="wd k-${(PEOPLE.find(x=>x.id===w)||{}).ink||'green'}" title="${esc(personName(w))}"></i>`).join('')}<span class="pc">${L.length}</span></span></button>`}).join('');
+  const qOpen=nf.qOpen||!!Q.text||(dict&&dict.active()&&VT==='q');
+  $('#list').innerHTML=`<div class="notes-db2">
+    <div class="nbar">
+      <input type="search" id="nq" placeholder="Search highlights and notes…" value="${esc(nf.q)}" aria-label="Search highlights and notes">
+      ${shared?segHtml('data-nwho',nf.who,personOpts(annos)):''}
+      ${segHtml('data-nt',nf.type,[['all','All'],['highlight','Highlights'],['note','Notes']])}
+      ${segHtml('data-nview',nf.view,[['paper','By paper'],['latest','Latest']])}
+      <button class="btn" id="copyMd" title="Copy everything as text">Copy</button>
+    </div>
+    <div class="ncols">
+      <nav class="nplist" aria-label="Papers">${plist}</nav>
+      <div class="nmain">
+        <details class="qwrap"${qOpen?' open':''}><summary>＋ Quick note <span>type or speak a thought</span></summary>${quickBox()}</details>
+        <select id="np" class="npsel" aria-label="Paper"><option value="all">All papers (${base.length})</option>${pids.map(pid=>`<option value="${esc(pid)}"${nf.paper===pid?' selected':''}>${esc(((paperById(pid)||{}).title||'Untitled paper').slice(0,70))} (${per[pid].length})</option>`).join('')}</select>
+        ${body}
+      </div>
+    </div></div>`;
+  if(focusId==='nq'){const q=$('#nq');q.focus();if(caret!==null)q.setSelectionRange(caret,caret)}
+  else if(focusId==='qText'){const t=$('#qText');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
 function notesAsText(){
   const by={};annos.forEach(a=>(by[a.paperId]=by[a.paperId]||[]).push(a));
   return Object.keys(by).map(pid=>{const p=paperById(pid)||{};return `# ${p.title||'Untitled paper'}${p.url?`\n${p.url}`:''}\n\n`+by[pid].sort((a,b)=>(a.page||999)-(b.page||999)).map(a=>`- [${TYPE_LABEL[a.type]}${a.page?', p. '+a.page:''}] ${a.quote?`“${a.quote}”`:''}${a.quote&&a.note?' — ':''}${a.note||''}`).join('\n')}).join('\n\n')}
@@ -1580,6 +1651,9 @@ document.addEventListener('click',e=>{
   const hlEl=e.target.closest('#rdDoc [data-aid]');if(hlEl){focusAnno(hlEl.dataset.aid);return}
   const nt=e.target.closest('[data-nt]');if(nt){nf.type=nt.dataset.nt;renderNotesDb();return}
   const nw=e.target.closest('[data-nwho]');if(nw){nf.who=nw.dataset.nwho;renderNotesDb();return}
+  const nv=e.target.closest('[data-nview]');if(nv){nf.view=nv.dataset.nview;renderNotesDb();return}
+  const npk=e.target.closest('[data-npick]');if(npk){nf.paper=npk.dataset.npick;renderNotesDb();const m=$('.nmain');if(m&&m.getBoundingClientRect().top<0)m.scrollIntoView({block:'start'});return}
+  const qs=e.target.closest('.qwrap>summary');if(qs){setTimeout(()=>{const d=qs.parentElement;nf.qOpen=d.open;if(d.open){const t=$('#qText');t&&t.focus()}},0)}
   const fw=e.target.closest('[data-fwho]');if(fw){R.showBy=fw.dataset.fwho;repaint();renderSideRd();return}
   const ft=e.target.closest('[data-ftype]');if(ft){R.showType=ft.dataset.ftype;renderSideRd();return}
   if(e.target.closest('#copyMd')){navigator.clipboard.writeText(notesAsText()).then(()=>{e.target.textContent='Copied'},()=>{e.target.textContent='Couldn’t copy'});return}
