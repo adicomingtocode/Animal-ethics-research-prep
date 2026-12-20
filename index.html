@@ -548,10 +548,16 @@ window.RR_STANDALONE = true;
   window.rrSignOut = () => { lsSet('rr-person', null); location.reload(); };
 
   /* ---------- private library link: #k=<key> is saved on this device, then removed from the address ---------- */
-  try {
-    const m = location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{16,})/);
-    if (m) { lsSet('rr-libkey', m[1]); history.replaceState(null, '', location.pathname + location.search + '#overview'); }
-  } catch (e) {}
+  function takeKey() {
+    try {
+      const m = location.hash.match(/(?:^#|&)k=([A-Za-z0-9_-]{16,})/);
+      if (m) { lsSet('rr-libkey', m[1]); history.replaceState(null, '', location.pathname + location.search + '#overview'); return true; }
+    } catch (e) {}
+    return false;
+  }
+  takeKey();
+  // The link may be opened in a tab where the site is already loaded: catch that too, then reload so everything picks it up.
+  window.addEventListener('hashchange', (e) => { if (takeKey()) { e.stopImmediatePropagation(); location.reload(); } }, true);
 
   const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
   const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -847,6 +853,7 @@ function renderTabs(){
   `<hr><button id="exportBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Export backup</span></button>`+
   (window.RR_STANDALONE?`<button id="importBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Import backup</span></button><input type="file" id="importFile" accept="application/json,.json" hidden>`:'')+
   (window.RR_MODE==='local'?`<p class="thesis">Saved in this browser only. Use Export backup to move or keep a copy.</p>`:'')+
+  (window.rrFiles?`<p class="thesis">${rrFiles.hasKey()?'PDF sharing: <b>on</b>':'PDF sharing: <b>off</b>. Open your private library link on this device to turn it on.'}</p>`:'')+
   (window.RR_MODE==='firebase'?`<button onclick="rrSignOut()"><i class="dot" style="background:var(--muted)"></i><span>Switch person (${esc(personName(window.RR_PERSON||''))})</span></button>`:'')+
   `<p class="thesis">★ Thesis: Emerging Frontiers in Longtermist Animal Ethics</p>`;
   if(st.tab==='all'){$('#tabs').insertAdjacentHTML('afterbegin','')}
@@ -1290,7 +1297,7 @@ function closeReader(){
 async function loadDoc(buf){
   const p=paperById(R.pid)||{};const doc=$('#rdDoc');R.renderToken++;const tok=R.renderToken;R.mode=null;R.pdf=null;
   if(p.mode==='text'){const t=await getText(R.pid);if(t){renderArticle(t);return}}
-  if(!buf)buf=await pdfGet(R.pid);
+  if(!buf){buf=await pdfGet(R.pid);if(buf&&window.rrFiles&&rrFiles.hasKey()&&!p.sharedPdf)sharePdf(R.pid,buf)}
   if(!buf&&window.rrFiles&&rrFiles.hasKey()&&p.sharedPdf){doc.innerHTML='<p class="rd-msg" style="text-align:center">Fetching the shared PDF…</p>';try{buf=await rrFiles.get(R.pid)}catch{buf=null}if(buf)pdfPutLocal(R.pid,buf)}
   if(tok!==R.renderToken)return;
   if(buf){return renderPdf(buf,tok)}
