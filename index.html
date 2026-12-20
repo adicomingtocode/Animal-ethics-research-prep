@@ -450,6 +450,8 @@ main.wide .list{display:block}
 #rrSignIn h2{font:700 26px var(--ui);margin:0 0 6px}#rrSignIn .err{color:var(--muted);font:14px var(--ui);margin-top:14px}
 #rrSignIn .who2{display:flex;gap:10px;justify-content:center;margin-top:16px}#rrSignIn .who2 .btn{padding:10px 26px;font-size:16px}
 .an .meta .byp{font-weight:700;color:var(--ink)}
+#rrDbMsg{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:90;background:#b4475e;color:#fff;font:500 14px var(--ui);padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+#rrDbMsg button{margin-left:8px;font:600 13px var(--ui);border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
 </style>
 <script>
 /* ===== Shared database =====
@@ -469,7 +471,7 @@ window.RR_STANDALONE = true;
 (function () {
   const URL_ = (window.RR_DATABASE_URL || '').trim().replace(/\/+$/, '');
   const useFirebase = /^https:\/\/[^/]+\.(firebasedatabase\.app|firebaseio\.com)$/.test(URL_);
-  const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const FB_SOURCES = ['vendor/', 'https://www.gstatic.com/firebasejs/10.12.2/'];   // our own copy first, Google's as a fallback
   const PEOPLE = [['aditya', 'Aditya'], ['ks', 'KS']];
 
   /* ---------- who is reading on this device ---------- */
@@ -547,12 +549,24 @@ window.RR_STANDALONE = true;
   const dec = (k) => String(k).replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
   const encPath = (p) => p.split('/').map(enc).join('/');
   // A document's own fields live under "_" so that sub-collections (e.g. profile/papers) never mix with them.
-  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
+  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => { s.remove(); rej(new Error('Could not load ' + src)); }; document.head.appendChild(s); }); }
+  async function loadFirebase(file) {
+    let last;
+    for (let attempt = 0; attempt < 2; attempt++) for (const base of FB_SOURCES) { try { return await loadScript(base + file); } catch (e) { last = e; } }
+    throw last;
+  }
+  function dbProblem(msg) {
+    let el = document.getElementById('rrDbMsg');
+    if (!el) { el = document.createElement('div'); el.id = 'rrDbMsg'; el.setAttribute('role', 'alert'); document.body.appendChild(el); }
+    el.innerHTML = '';
+    el.append(msg + ' ');
+    const b = document.createElement('button'); b.textContent = 'Reload'; b.onclick = () => location.reload(); el.append(b);
+  }
   let rtReady = null;
   function rtdb() {
     if (!rtReady) rtReady = (async () => {
-      await loadScript(FB + 'firebase-app-compat.js');
-      await loadScript(FB + 'firebase-database-compat.js');
+      if (!window.firebase || !firebase.initializeApp) await loadFirebase('firebase-app-compat.js');
+      if (!firebase.database) await loadFirebase('firebase-database-compat.js');
       firebase.initializeApp({ databaseURL: URL_ });
       const root = firebase.database();
       function docRef(path) {
@@ -578,7 +592,7 @@ window.RR_STANDALONE = true;
               for (const k of Object.keys(v)) { const d = v[k] && v[k]._; if (d && typeof d === 'object') list.push({ id: dec(k), exists: true, data: () => clone(d) }); }
               cb({ docs: list, size: list.length, empty: !list.length, metadata: { fromCache: false } });
             };
-            ref.on('value', h, (e) => { console.error(e); if (err) err(e); });
+            ref.on('value', h, (e) => { console.error(e); if (/permission/i.test(String(e && (e.code || e.message)))) dbProblem('The shared database refused access. Its rules need publishing in the Firebase console (see README).'); if (err) err(e); });
             return () => ref.off('value', h);
           },
         };
@@ -593,7 +607,7 @@ window.RR_STANDALONE = true;
   window.claude = {
     async use(name) {
       if (name === 'db') {
-        if (useFirebase) { try { return await rtdb(); } catch (e) { console.error(e); return null; } }
+        if (useFirebase) { try { return await rtdb(); } catch (e) { console.error(e); rtReady = null; dbProblem('Couldn’t connect to the shared database. Check your connection, then reload.'); return null; } }
         return local || (local = localDb());
       }
       if (name === 'user') {
@@ -935,6 +949,7 @@ async function exportAll(){
 async function importAll(file){
   let d;try{d=JSON.parse(await file.text())}catch{flash('That file isn’t a Research Radar backup.');return}
   if(!d||d.app!=='research-radar'||!Array.isArray(d.items)){flash('That file isn’t a Research Radar backup.');return}
+  if(!db){flash('Not connected to the shared database yet. Reload the page and try again.');return}
   flash('Importing…');let n=0;
   const strip=x=>{const y={...x};delete y.id;return y};
   try{
