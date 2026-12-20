@@ -20,16 +20,12 @@ Live site: https://adicomingtocode.github.io/Animal-ethics-research-prep/
 ```json
 {
   "rules": {
-    ".read": false,
-    ".write": false,
-    "items":    { ".read": true, ".write": true },
-    "progress": { ".read": true, ".write": true },
-    "lists":    { ".read": true, ".write": true },
-    "digests":  { ".read": true, ".write": true },
-    "data":     { ".read": true, ".write": true }
+    "$section": { ".read": true, ".write": true }
   }
 }
 ```
+
+This opens each section (library, reading lists, comments, notes) while stopping anyone from reading or wiping the whole database in one go.
 
 ## Privacy
 
