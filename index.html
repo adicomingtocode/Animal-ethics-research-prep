@@ -236,6 +236,21 @@ textarea{font-family:Newsreader,serif;font-size:16px;resize:vertical}
 .quick .live{margin-left:auto;font-size:.85rem;color:var(--muted)}
 #qMic.rec,#cmpMic.rec{background:var(--pink);color:#fff;border-color:var(--pink)}
 
+/* comments */
+.ccount{font-weight:500;color:var(--muted);margin-left:4px}
+.cthread{display:flex;flex-direction:column;gap:14px;margin:6px 0 14px}
+.cmt{display:flex;gap:10px;align-items:flex-start}
+.cmt.reply{margin-left:42px}
+.av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--ui);color:#fff;background:var(--k)}
+.cm-b{flex:1;min-width:0}
+.cm-h{display:flex;gap:8px;align-items:baseline;font:14px var(--ui)}.cm-h span{color:var(--muted);font-size:12.5px}
+.cm-t{white-space:pre-wrap;overflow-wrap:anywhere;font-size:15.5px;line-height:1.5;margin-top:2px}
+.cm-a{display:flex;gap:12px;margin-top:2px}.cm-a .lnk{font-size:13px}
+.replybox{margin-top:8px}
+.cin{width:100%;font:15px/1.45 var(--ui);border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);color:var(--ink);resize:vertical}
+.cin:focus{outline:none;border-color:var(--blue);background:var(--surface)}
+.ccomp{border-top:1px solid var(--line);padding-top:12px}
+.cm-who{font:13px var(--ui);color:var(--muted);margin-top:6px}
 /* people & reading lists */
 .rd{z-index:45}.selpop{z-index:47}
 .scrim{z-index:40}.drawer{z-index:41}.modal{z-index:50}
@@ -702,6 +717,42 @@ function toggleList(person,itemId,force){
 function flash(t,undo){let el=$('#flash');if(!el){el=document.createElement('div');el.id='flash';el.setAttribute('role','status');document.body.appendChild(el)}
   el.textContent=t;if(undo){const u=document.createElement('button');u.textContent='Undo';u.className='undo';u.onclick=()=>{el.classList.remove('on');undo()};el.append(' ',u)}
   el.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(()=>el.classList.remove('on'),undo?6000:3500)}
+/* ---- comments on each item: a shared thread, one level of replies ---- */
+let cmts=[],replyTo=null,cmtDraft='',replyDraft='';
+const me=()=>window.RR_PERSON||lsGet('rr-person');
+function setMe(p){lsSet('rr-person',p);if(window.RR_STANDALONE)window.RR_PERSON=p}
+const cmtsFor=id=>cmts.filter(c=>c.itemId===id).sort((a,b)=>String(a.created).localeCompare(String(b.created)));
+function ago(t){const d=(Date.now()-new Date(t))/1000;if(!(d>=0))return '';if(d<60)return 'just now';if(d<3600)return Math.floor(d/60)+' min ago';if(d<86400)return Math.floor(d/3600)+' h ago';if(d<7*86400)return Math.floor(d/86400)+' d ago';return new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})}
+function cmtHtml(c,isReply){
+  const P=PEOPLE.find(x=>x.id===c.by)||{name:c.by||'Someone',ink:'green'};
+  return `<div class="cmt${isReply?' reply':''}" data-cid="${esc(c.id)}">
+    <span class="av k-${P.ink}" aria-hidden="true">${esc((P.name||'?').slice(0,2))}</span>
+    <div class="cm-b"><div class="cm-h"><b>${esc(P.name)}</b><span>${esc(ago(c.created))}${c.edited?' · edited':''}</span></div>
+      <div class="cm-t">${esc(c.text)}</div>
+      <div class="cm-a">${isReply?'':`<button class="lnk" data-reply="${esc(c.id)}">Reply</button>`}${c.by===me()?`<button class="lnk danger" data-cdel="${esc(c.id)}">Delete</button>`:''}</div>
+      ${!isReply&&replyTo===c.id?`<div class="replybox"><textarea class="cin" id="replyIn" rows="2" placeholder="Reply… (Enter to post)">${esc(replyDraft)}</textarea></div>`:''}
+    </div></div>`}
+function threadHtml(i){
+  const p=pg(i.id),L=cmtsFor(i.id),top=L.filter(c=>!c.parent||!L.some(x=>x.id===c.parent));
+  return (p.notes?`<div class="cmt"><span class="av k-green" aria-hidden="true">✎</span><div class="cm-b"><div class="cm-h"><b>Earlier shared note</b></div><div class="cm-t">${esc(p.notes)}</div></div></div>`:'')+
+    top.map(c=>cmtHtml(c,false)+L.filter(r=>r.parent===c.id).map(r=>cmtHtml(r,true)).join('')).join('')+
+    (!L.length&&!p.notes?'<p class="rd-msg" style="margin:0">No comments yet. Start the conversation.</p>':'')}
+function composerHtml(){
+  const m=me();
+  if(!m)return `<div class="ccomp"><p style="margin:0 0 8px;font:500 14px var(--ui)">Comment as</p>${PEOPLE.map(p=>`<button class="btn" data-me="${p.id}" style="margin-right:8px">${p.name}</button>`).join('')}</div>`;
+  return `<div class="ccomp"><textarea class="cin" id="cmtIn" rows="2" placeholder="Add a comment… (Enter to post, Shift+Enter for a new line)">${esc(cmtDraft)}</textarea>
+    <div class="cm-who">Commenting as <b>${esc(personName(m))}</b>${window.RR_STANDALONE?'':` · <button class="lnk" data-me="">change</button>`}</div></div>`}
+function renderThread(){
+  if(!openId)return;const i=items.find(x=>x.id===openId);if(!i)return;
+  const th=$('#cthread');if(!th)return;
+  const f=document.activeElement&&document.activeElement.id==='replyIn';
+  th.innerHTML=threadHtml(i);const h=$('#cmtCount');if(h)h.textContent=cmtsFor(i.id).length||'';
+  if(f){const r=$('#replyIn');if(r){r.focus();r.setSelectionRange(r.value.length,r.value.length)}}}
+async function postComment(text,parent){
+  text=text.trim();if(!text||!openId||!db)return false;
+  if(!me()){flash('Choose who you are first.');return false}
+  try{await db.collection('comments').add({itemId:openId,parent:parent||null,by:me(),text:text.slice(0,5000),created:new Date().toISOString()});return true}
+  catch(e){flash(e&&e.code==='permission-denied'?'Only people with edit access to this page can comment.':'Couldn’t post that comment.');return false}}
 function starBtns(i,big){return `<span class="pstars">${PEOPLE.map(p=>`<button class="pstar k-${p.ink}${big?' big':''}" data-star="${p.id}" data-item="${esc(i.id)}" aria-pressed="${isOn(p.id,i.id)}" title="${isOn(p.id,i.id)?'On':'Add to'} ${p.name}’s reading list">${isOn(p.id,i.id)?'★':'☆'} ${p.name}</button>`).join('')}</span>`}
 let openId=null;
 const $=s=>document.querySelector(s);
@@ -769,7 +820,7 @@ function card(i){
       ${s!=='unread'?`<span class="badge s-${s}">${sl}</span>`:''}${i.thesis?'<span class="cv-th" title="Thesis-relevant">★ thesis</span>':''}${starBtns(i)}</div>
     <div class="cbody"><h4>${esc(i.title)}</h4>${meta?`<div class="by">${meta}</div>`:''}
       ${i.summary?`<p>${esc(i.summary)}</p>`:''}
-      <div class="foot">${(i.tags||[]).slice(0,2).map(g=>`<span>${esc(g)}</span>`).join('')}${p.star?'<span class="star">★ starred</span>':''}${notes?`<span>✎ ${notes} note${notes>1?'s':''}</span>`:''}${(i.comments||[]).length?`<span>${i.comments.length} comments</span>`:''}${i.kind==='event'&&i.deadline?`<span>Deadline ${esc(i.deadline)}</span>`:''}${i.addedBy?`<span>Added by ${esc(personName(i.addedBy))}</span>`:''}</div></div>
+      <div class="foot">${(i.tags||[]).slice(0,2).map(g=>`<span>${esc(g)}</span>`).join('')}${p.star?'<span class="star">★ starred</span>':''}${notes?`<span>✎ ${notes} note${notes>1?'s':''}</span>`:''}${cmtsFor(i.id).length?`<span>${cmtsFor(i.id).length} comment${cmtsFor(i.id).length>1?'s':''}</span>`:''}${(i.comments||[]).length?`<span>${i.comments.length} from the group</span>`:''}${i.kind==='event'&&i.deadline?`<span>Deadline ${esc(i.deadline)}</span>`:''}${i.addedBy?`<span>Added by ${esc(personName(i.addedBy))}</span>`:''}</div></div>
   </article>`;
 }
 function renderList(){
@@ -814,7 +865,8 @@ function renderAll(){
   if(qFocused){const q=$('#q');q.focus();q.setSelectionRange(q.value.length,q.value.length)}
   if(openId&&document.activeElement?.id!=='notes')renderDrawer()}
 
-function renderDrawer(){
+function renderDrawer(){const fid=document.activeElement&&document.activeElement.id;renderDrawerInner();if(fid==='cmtIn'||fid==='replyIn'){const t=$('#'+fid);if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
+function renderDrawerInner(){
   const i=items.find(x=>x.id===openId);if(!i)return closeDrawer();
   const p=pg(i.id),s=p.status||'unread',u=safeUrl(i.url);
   $('#drawer').innerHTML=`<button class="btn close" id="closeD">Close</button>
@@ -835,13 +887,13 @@ function renderDrawer(){
     ${(i.comments||[]).length?`<h5>From the discussion (${i.comments.length})</h5><div class="thread">${i.comments.map(c=>`<div class="cm${c.is_reply?' rp':''}">${esc(c.text)}</div>`).join('')}</div>`:''}
     ${i.why?`<h5>Why it matters for you</h5><p style="margin:0">${esc(i.why)}</p>`:''}
     ${(i.tags||[]).length?`<h5>Topics</h5><div class="tags">${i.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}</div>`:''}
-    <h5>Shared notes <span style="font-weight:400;color:var(--muted)">(Aditya and KS both see these)</span></h5>
-    <textarea id="notes" rows="10" placeholder="Arguments, quotes to check, how it connects to your chapters…">${esc(p.notes||'')}</textarea>
-    <div class="saved" id="savedMsg">${p.updated?('Last saved '+new Date(p.updated).toLocaleString()):''}</div>
+    <h5>Comments <span class="ccount" id="cmtCount">${cmtsFor(i.id).length||''}</span></h5>
+    <div class="cthread" id="cthread">${threadHtml(i)}</div>
+    ${composerHtml()}
     ${i.source&&i.source!=='web'?`<p class="meta">Found via ${esc(i.source)}</p>`:''}
     ${i.mine?`<p><button class="btn" id="delItem">Delete this item</button></p>`:''}`;
 }
-function openDrawer(id){openId=id;renderDrawer();$('#dw').classList.add('open')}
+function openDrawer(id){if(openId!==id){replyTo=null;cmtDraft='';replyDraft=''}openId=id;renderDrawer();$('#dw').classList.add('open')}
 function closeDrawer(){openId=null;$('#dw').classList.remove('open')}
 
 let writing={},pendingNotes={},noteTimer=null;
@@ -862,6 +914,9 @@ document.addEventListener('click',e=>{
   const ps=e.target.closest('[data-star]');if(ps){e.stopPropagation();toggleList(ps.dataset.star,ps.dataset.item);return}
   const wc=e.target.closest('[data-who]');if(wc){const w=wc.dataset.who;st.who.has(w)?st.who.delete(w):st.who.add(w);renderSide();renderList();return}
   if(e.target.closest('#bulkBtn')){openBulk();return}
+  const mb=e.target.closest('[data-me]');if(mb){if(mb.dataset.me){setMe(mb.dataset.me)}else{lsSet('rr-person','')}renderDrawer();if(mb.dataset.me)setTimeout(()=>$('#cmtIn')&&$('#cmtIn').focus(),20);return}
+  const rb=e.target.closest('[data-reply]');if(rb){replyTo=replyTo===rb.dataset.reply?null:rb.dataset.reply;replyDraft='';renderThread();setTimeout(()=>$('#replyIn')&&$('#replyIn').focus(),20);return}
+  const cd=e.target.closest('[data-cdel]');if(cd){if(cd.dataset.confirm){const id=cd.dataset.cdel;const kids=cmts.filter(c=>c.parent===id);[id,...kids.map(k=>k.id)].forEach(x=>db.collection('comments').doc(x).delete().catch(()=>flash('Couldn’t delete that comment.')))}else{cd.dataset.confirm='1';cd.textContent='Click again to delete'}return}
   if(e.target.closest('#exportBtn')){exportAll();return}
   if(e.target.closest('#importBtn')){$('#importFile').click();return}
   if(e.target.closest('#bulkCancel')||e.target.id==='bulk'){$('#bulk').classList.remove('on');return}
@@ -880,12 +935,19 @@ document.addEventListener('click',e=>{
   if(e.target.id==='addBtn'){$('#modal').classList.add('on');return}
   if(e.target.id==='cancelAdd'||e.target.id==='modal'){$('#modal').classList.remove('on');return}
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){flushNotes();closeDrawer();$('#modal').classList.remove('on');$('#bulk').classList.remove('on')}if(e.key==='Enter'&&e.target.classList.contains('card'))openDrawer(e.target.dataset.id)});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&(e.target.id==='cmtIn'||e.target.id==='replyIn')){e.preventDefault();const t=e.target,isR=t.id==='replyIn',parent=isR?replyTo:null,val=t.value;
+    if(!val.trim())return;t.value='';if(isR){replyDraft='';replyTo=null}else cmtDraft='';
+    postComment(val,parent).then(ok=>{if(!ok){t.value=val;if(isR){replyDraft=val}else cmtDraft=val}});return}
+  if(e.key==='Escape'&&(e.target.id==='replyIn')){replyTo=null;replyDraft='';renderThread();return}
+  if(e.key==='Escape'){flushNotes();closeDrawer();$('#modal').classList.remove('on');$('#bulk').classList.remove('on')}if(e.key==='Enter'&&e.target.classList.contains('card'))openDrawer(e.target.dataset.id)});
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){st.q=e.target.value;
     if(st.q.trim()&&st.tab!=='all'){st.tab='all';st.tags.clear();st.thesis=false;history.replaceState(null,'','#all');renderAll();return}
     if(!st.q.trim()&&st.tab==='all'){st.tab='overview';history.replaceState(null,'','#overview');renderAll();return}
     renderList();return}
+  if(e.target.id==='cmtIn')cmtDraft=e.target.value;
+  if(e.target.id==='replyIn')replyDraft=e.target.value;
   if(e.target.id==='notes'&&openId){pendingNotes={id:openId,v:e.target.value};$('#savedMsg').textContent='Typing…';clearTimeout(noteTimer);noteTimer=setTimeout(flushNotes,900)}
 });
 document.addEventListener('change',e=>{if(e.target.id==='sort'){st.sort=e.target.value;renderList()}
@@ -976,6 +1038,7 @@ fromHash();renderTabs();if(st.tab!=='overview'&&st.tab!=='notes')renderSide();el
     if(!items.length&&!s.metadata.fromCache)$('#list').innerHTML='<div class="empty">No items yet.</div>';
     renderAll();
   },err=>{clearTimeout(timer);$('#list').innerHTML='<div class="empty">Couldn’t load the library ('+esc(err.code)+').</div>'});
+  db.collection('comments').onSnapshot(s=>{cmts=s.docs.map(d=>({id:d.id,...d.data()}));if(openId)renderThread();if(st.tab!=='overview'&&st.tab!=='notes')renderList()},()=>{});
   db.collection('lists').onSnapshot(s=>{lists={};s.docs.forEach(d=>{const x=d.data();if(x&&x.person&&x.itemId)lists[x.person+'__'+x.itemId]=true});renderTabs();if(st.tab!=='overview'&&st.tab!=='notes'){renderSide();renderList()}if(openId)renderDrawer()},()=>{});
   db.collection('digests').onSnapshot(s=>{if(s.docs.length){digests=s.docs.map(d=>({id:d.id,...d.data()}));if(st.tab==='overview')renderOverview()}},()=>{});
   db.collection('progress').onSnapshot(s=>{
