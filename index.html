@@ -396,6 +396,7 @@ main.wide .list{display:block}
       <button class="sw hl-pink" data-col="pink" aria-pressed="false" aria-label="Pink"></button>
       <button class="sw hl-blue" data-col="blue" aria-pressed="false" aria-label="Blue"></button>
     </span>
+    <select id="hlWho" class="hlwho" aria-label="Show highlights and notes from"><option value="all">Everyone’s highlights</option><option value="aditya">Aditya’s only</option><option value="ks">KS’s only</option></select>
     <button class="tool" id="toolNote" title="Write a note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Note</button>
     <button class="tool" id="toolVoice" title="Speak a note">
@@ -465,6 +466,9 @@ main.wide .list{display:block}
 #rrSignIn h2{font:700 26px var(--ui);margin:0 0 6px}#rrSignIn .err{color:var(--muted);font:14px var(--ui);margin-top:14px}
 #rrSignIn .who2{display:flex;gap:10px;justify-content:center;margin-top:16px}#rrSignIn .who2 .btn{padding:10px 26px;font-size:16px}
 .an .meta .byp{font-weight:700;color:var(--ink)}
+mark.by-aditya,.hl>div.by-aditya{box-shadow:inset 0 -2.5px 0 var(--pink)}
+mark.by-ks,.hl>div.by-ks{box-shadow:inset 0 -2.5px 0 var(--blue)}
+.hlwho{width:auto;height:34px;border-radius:8px;border:1px solid var(--line);font:500 13.5px var(--ui);padding:0 8px;background:var(--surface);color:var(--ink)}
 #rrDbMsg{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:90;background:#b4475e;color:#fff;font:500 14px var(--ui);padding:10px 14px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.2)}
 #rrDbMsg button{margin-left:8px;font:600 13px var(--ui);border:0;border-radius:6px;padding:4px 10px;cursor:pointer}
 </style>
@@ -1215,13 +1219,13 @@ function renderArticle(t){
   $('#rdDoc').innerHTML=`<div class="article" id="article">${P.map((s,i)=>`<p data-pi="${i}">${esc(s)}</p>`).join('')}</div>`;
   paintText()}
 function paintText(){
-  if(R.mode!=='text')return;const P=paras(R.text);const A=annosFor(R.pid).filter(a=>a.segs);
+  if(R.mode!=='text')return;const P=paras(R.text);const A=annosFor(R.pid).filter(a=>a.segs&&showA(a));
   document.querySelectorAll('#article p[data-pi]').forEach(el=>{
     const pi=+el.dataset.pi;const txt=P[pi]||'';const segs=[];
-    A.forEach(a=>a.segs.forEach(s=>{if(s.pi===pi&&s.e>s.s)segs.push({...s,aid:a.id,c:a.color||'yellow'})}));
+    A.forEach(a=>a.segs.forEach(s=>{if(s.pi===pi&&s.e>s.s)segs.push({...s,aid:a.id,c:a.color||'yellow',by:a.by||''})}));
     if(!segs.length){el.textContent=txt;return}
     const cuts=[...new Set([0,txt.length,...segs.flatMap(s=>[Math.max(0,s.s),Math.min(txt.length,s.e)])])].sort((a,b)=>a-b);
-    let h='';for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];if(b<=a)continue;const cov=segs.find(s=>s.s<=a&&s.e>=b);const piece=esc(txt.slice(a,b));h+=cov?`<mark class="hl-${cov.c}" data-aid="${esc(cov.aid)}">${piece}</mark>`:piece}
+    let h='';for(let k=0;k<cuts.length-1;k++){const a=cuts[k],b=cuts[k+1];if(b<=a)continue;const cov=segs.find(s=>s.s<=a&&s.e>=b);const piece=esc(txt.slice(a,b));h+=cov?`<mark class="hl-${cov.c} by-${esc(cov.by)}" data-aid="${esc(cov.aid)}" title="${cov.by?esc(personName(cov.by))+'’s highlight':''}">${piece}</mark>`:piece}
     el.innerHTML=h})}
 
 /* pdf mode */
@@ -1254,9 +1258,9 @@ async function drawPage(el,n,tok){
 function paintPdf(){
   if(R.mode!=='pdf')return;
   document.querySelectorAll('#pages .pg .hl').forEach(h=>h.innerHTML='');
-  annosFor(R.pid).filter(a=>a.rects).forEach(a=>a.rects.forEach(r=>{
+  annosFor(R.pid).filter(a=>a.rects&&showA(a)).forEach(a=>a.rects.forEach(r=>{
     const pg=document.querySelector(`#pages .pg[data-page="${r.p}"] .hl`);if(!pg)return;
-    const d=document.createElement('div');d.className='hl-'+(a.color||'yellow');d.dataset.aid=a.id;
+    const d=document.createElement('div');d.className='hl-'+(a.color||'yellow')+(a.by?' by-'+a.by:'');d.dataset.aid=a.id;
     d.style.left=(r.x*100)+'%';d.style.top=(r.y*100)+'%';d.style.width=(r.w*100)+'%';d.style.height=(r.h*100)+'%';
     pg.appendChild(d)}))}
 function repaint(){if(R.mode==='pdf')paintPdf();else if(R.mode==='text')paintText()}
@@ -1304,7 +1308,7 @@ function showPop(){
 /* ---- sidebar for one paper ---- */
 function renderSideRd(){
   if(!R.pid)return;const side=$('#rdSide');
-  const A=annosFor(R.pid).sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
+  const A=annosFor(R.pid).filter(showA).sort((a,b)=>((a.page||999)-(b.page||999))||String(a.created).localeCompare(String(b.created)));
   const C=R.composer;let cmp='';
   if(C){const att=C.attach&&annos.find(a=>a.id===C.attach);
     cmp=`<div class="composer"><div class="side-h"><h3>${C.kind==='voice'?'Voice note':'Note'}</h3><span>${R.mode==='pdf'?'page '+R.page:''}</span></div>
@@ -1321,7 +1325,7 @@ function anCard(a,withPaper){
   return `<div class="an" data-aid="${esc(a.id)}"><div class="meta"><span class="kindtag ${TYPE_CLS[a.type]||''}">${TYPE_LABEL[a.type]||'Note'}</span>${a.type==='highlight'?`<span class="dot" style="background:${COLVAR[a.color]||COLVAR.yellow}"></span>`:''}${a.page?`<span>p. ${a.page}</span>`:''}<span>${fmtDate(a.created)}</span>${a.by?`<span class="byp">${esc(personName(a.by))}</span>`:''}${withPaper?`<span>· ${esc(p.title||'Untitled paper')}</span>`:''}</div>
     ${a.quote?`<blockquote data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">${esc(a.quote)}</blockquote>`:''}
     ${a.note?`<div class="txt">${esc(a.note)}</div>`:''}
-    <div class="acts">${withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:`<button class="lnk" data-edit="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button>`}<button class="lnk danger" data-del="${esc(a.id)}">Delete</button></div></div>`}
+    <div class="acts">${withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:(mineA(a)?`<button class="lnk" data-edit="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button>`:'')}${mineA(a)?`<button class="lnk danger" data-del="${esc(a.id)}">Delete</button>`:''}</div></div>`}
 function focusAnno(aid){
   const a=annos.find(x=>x.id===aid);if(!a)return;
   const card=document.querySelector(`#rdSide .an[data-aid="${CSS.escape(aid)}"]`);if(card){card.scrollIntoView({block:'nearest'});card.classList.add('flash');setTimeout(()=>card.classList.remove('flash'),1400)}
@@ -1471,6 +1475,7 @@ document.addEventListener('input',e=>{
   if(e.target.id==='qText')Q.text=e.target.value});
 document.addEventListener('change',e=>{
   if(e.target.id==='np'){nf.paper=e.target.value;renderNotesDb()}
+  if(e.target.id==='hlWho'){R.showBy=e.target.value;repaint();renderSideRd()}
   if(e.target.id==='importFile'){const f=e.target.files[0];e.target.value='';if(f)importAll(f)}
   if(e.target.id==='qPaper')Q.paper=e.target.value;
   if(e.target.id==='rdTitle'&&R.pid){savePaper(R.pid,{title:e.target.value.trim()||'Untitled paper'})}
@@ -1495,11 +1500,15 @@ document.addEventListener('paste',e=>{
   (async()=>{if(res.title&&p.autoTitle&&res.title.length<300){await savePaper(R.pid,{title:res.title,autoTitle:false});$('#rdTitle').value=res.title}
     await useText(res.text)})()});
 /* double-click a highlight to remove it (a note on it is kept as a note) */
+const mineA=a=>!a.by||a.by===window.RR_PERSON;
+const showA=a=>!R.showBy||R.showBy==='all'||a.by===R.showBy;
 function hitAnno(e){
+  return hitAnno0(e,x=>showA(x))}
+function hitAnno0(e,ok){
   const m=e.target.closest&&e.target.closest('#article mark[data-aid]');if(m)return annos.find(a=>a.id===m.dataset.aid);
   const pg=e.target.closest&&e.target.closest('#pages .pg');if(!pg)return null;
   const b=pg.getBoundingClientRect(),x=(e.clientX-b.left)/b.width,y=(e.clientY-b.top)/b.height,n=+pg.dataset.page;
-  return annosFor(R.pid).filter(a=>a.rects).reverse().find(a=>a.rects.some(r=>r.p===n&&x>=r.x-.003&&x<=r.x+r.w+.003&&y>=r.y-.003&&y<=r.y+r.h+.003))||null}
+  return annosFor(R.pid).filter(a=>a.rects&&ok(a)).reverse().find(a=>a.rects.some(r=>r.p===n&&x>=r.x-.003&&x<=r.x+r.w+.003&&y>=r.y-.003&&y<=r.y+r.h+.003))||null}
 async function removeHighlight(a){
   const before={...a};
   if((a.note||'').trim()){await saveAnno({...a,type:'note',rects:null,segs:null})}else{await deleteAnno(a.id)}
@@ -1507,7 +1516,7 @@ async function removeHighlight(a){
   flash('Highlight removed',async()=>{await saveAnno(before);repaint();renderSideRd()})}
 document.addEventListener('mouseup',e=>{
   if(!R.pid||e.target.closest('#selpop'))return;
-  if(e.detail===2&&e.target.closest&&e.target.closest('#rdDoc')){const a=hitAnno(e);if(a&&a.type==='highlight'){getSelection().removeAllRanges();hidePop();removeHighlight(a);return}}
+  if(e.detail===2&&e.target.closest&&e.target.closest('#rdDoc')){const a=hitAnno(e);if(a&&a.type==='highlight'){getSelection().removeAllRanges();hidePop();if(!mineA(a)){flash(personName(a.by)+'’s highlight — only '+personName(a.by)+' can remove it.');return}removeHighlight(a);return}}
   if(e.detail>2)return;
   setTimeout(()=>{const c=getSelection();if(!c||c.isCollapsed||!$('#rdDoc').contains(c.anchorNode)){hidePop();return}
     if(R.tool)makeHighlight(false);else showPop()},10)});
