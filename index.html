@@ -446,35 +446,58 @@ main.wide .list{display:block}
 
 <style>
 #rrSignIn{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper)}
-#rrSignIn .box{text-align:center;max-width:360px;padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
-#rrSignIn h2{font:700 26px var(--ui);margin:0 0 6px}#rrSignIn .err{color:#b4475e;font:14px var(--ui);min-height:1em}
+#rrSignIn .box{text-align:center;max-width:380px;padding:32px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+#rrSignIn h2{font:700 26px var(--ui);margin:0 0 6px}#rrSignIn .err{color:var(--muted);font:14px var(--ui);margin-top:14px}
+#rrSignIn .who2{display:flex;gap:10px;justify-content:center;margin-top:16px}#rrSignIn .who2 .btn{padding:10px 26px;font-size:16px}
+.an .meta .byp{font-weight:700;color:var(--ink)}
 </style>
 <script>
-/* ===== Firebase settings =====
-   Leave these empty and Research Radar keeps everything in this browser only.
-   To share one library between Aditya and KS, paste your Firebase web-app settings here
-   (Firebase console → Project settings → Your apps → Web app → Config). See README.md. */
-window.RR_FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: ""
-};
+/* ===== Shared database =====
+   The Firebase Realtime Database that Aditya and KS share. Leave it empty to keep everything
+   in this browser only. See README.md for the database rules to paste into Firebase. */
+window.RR_DATABASE_URL = "https://research-prep-default-rtdb.europe-west1.firebasedatabase.app";
+/* Comment threads copied from the Facebook groups are left out when importing, because this
+   site and its database can be read by anyone with the link. Set to true to keep them. */
+window.RR_KEEP_COMMENTS = false;
 </script>
 <script>
 /* Research Radar, standalone: storage for GitHub Pages.
-   With RR_FIREBASE_CONFIG filled in, the library is shared through your Firebase project and
-   each person signs in with Google. Left empty, everything is kept in this browser only. */
+   With RR_DATABASE_URL set, the library, reading lists, highlights and notes are shared through a
+   Firebase Realtime Database: no sign-in, each person just says who they are on each device.
+   Left empty, everything is kept in this browser only. */
 window.RR_STANDALONE = true;
 (function () {
-  const CFG = window.RR_FIREBASE_CONFIG || {};
-  const useFirebase = !!(CFG.apiKey && CFG.projectId);
+  const URL_ = (window.RR_DATABASE_URL || '').trim().replace(/\/+$/, '');
+  const useFirebase = /^https:\/\/[^/]+\.(firebasedatabase\.app|firebaseio\.com)$/.test(URL_);
   const FB = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const PEOPLE = [['aditya', 'Aditya'], ['ks', 'KS']];
 
-  /* ---------- local store: IndexedDB, same calls as Firestore's compat API ---------- */
+  /* ---------- who is reading on this device ---------- */
+  const lsGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const lsSet = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  let person = lsGet('rr-person');
+  if (!PEOPLE.some((p) => p[0] === person)) person = null;
+  window.RR_PERSON = person;
+  let personReady = person ? Promise.resolve(person) : new Promise((res) => {
+    const show = () => {
+      const el = document.createElement('div');
+      el.id = 'rrSignIn';
+      el.innerHTML = '<div class="box"><h2>Research Radar</h2><p>Who’s reading on this device?</p><div class="who2">' +
+        PEOPLE.map((p) => '<button class="btn primary" type="button" data-p="' + p[0] + '">' + p[1] + '</button>').join('') +
+        '</div><p class="err">You can switch later from the menu.</p></div>';
+      el.addEventListener('click', (e) => { const b = e.target.closest('[data-p]'); if (!b) return; person = b.dataset.p; lsSet('rr-person', person); window.RR_PERSON = person; el.remove(); res(person); });
+      document.body.appendChild(el);
+    };
+    document.body ? show() : document.addEventListener('DOMContentLoaded', show);
+  });
+  window.rrSignOut = () => { lsSet('rr-person', null); location.reload(); };
+
+  const clone = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
+  const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  /* ---------- local store: IndexedDB ---------- */
   function localDb() {
-    const docs = new Map();
-    const subs = new Map();
+    const docs = new Map(), subs = new Map();
     let idb = null;
     const ready = new Promise((res) => {
       try {
@@ -489,24 +512,20 @@ window.RR_STANDALONE = true;
         r.onerror = () => res();
       } catch (e) { res(); }
     });
-    const persist = (path, data) => {
-      if (!idb) return;
-      try { const s = idb.transaction('docs', 'readwrite').objectStore('docs'); data === undefined ? s.delete(path) : s.put(data, path); } catch (e) {}
-    };
+    const persist = (path, data) => { if (!idb) return; try { const s = idb.transaction('docs', 'readwrite').objectStore('docs'); data === undefined ? s.delete(path) : s.put(data, path); } catch (e) {} };
     const parentOf = (path) => path.split('/').slice(0, -1).join('/');
     const snap = (col) => {
       const pre = col + '/', list = [];
-      for (const [k, v] of docs) if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) list.push({ id: k.slice(pre.length), exists: true, data: () => JSON.parse(JSON.stringify(v)) });
+      for (const [k, v] of docs) if (k.startsWith(pre) && !k.slice(pre.length).includes('/')) list.push({ id: k.slice(pre.length), exists: true, data: () => clone(v) });
       return { docs: list, size: list.length, empty: !list.length, metadata: { fromCache: false } };
     };
     const notify = (col) => { const s = subs.get(col); if (s) { const v = snap(col); s.forEach((f) => { try { f(v); } catch (e) {} }); } };
-    const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
     function docRef(path) {
       const id = path.split('/').pop();
       return {
         id, path,
-        async get() { await ready; const d = docs.get(path); return { id, exists: d !== undefined, data: () => (d === undefined ? undefined : JSON.parse(JSON.stringify(d))) }; },
-        async set(data) { await ready; const v = JSON.parse(JSON.stringify(data)); docs.set(path, v); persist(path, v); notify(parentOf(path)); },
+        async get() { await ready; const d = docs.get(path); return { id, exists: d !== undefined, data: () => clone(d) }; },
+        async set(data) { await ready; const v = clone(data); docs.set(path, v); persist(path, v); notify(parentOf(path)); },
         async delete() { await ready; docs.delete(path); persist(path); notify(parentOf(path)); },
         collection: (name) => colRef(path + '/' + name),
       };
@@ -516,56 +535,71 @@ window.RR_STANDALONE = true;
         path,
         doc: (id) => docRef(path + '/' + (id || rid())),
         async add(data) { const r = docRef(path + '/' + rid()); await r.set(data); return r; },
-        async get() { await ready; return snap(path); },
-        onSnapshot(cb) {
-          if (!subs.has(path)) subs.set(path, new Set());
-          subs.get(path).add(cb);
-          ready.then(() => cb(snap(path)));
-          return () => subs.get(path).delete(cb);
-        },
+        onSnapshot(cb) { if (!subs.has(path)) subs.set(path, new Set()); subs.get(path).add(cb); ready.then(() => cb(snap(path))); return () => subs.get(path).delete(cb); },
       };
     }
     return { doc: docRef, collection: colRef };
   }
 
-  /* ---------- Firebase (optional) ---------- */
+  /* ---------- Firebase Realtime Database, with the same calls ---------- */
+  // Keys may not contain . # $ [ ] or /; encode those so any id works.
+  const enc = (k) => String(k).replace(/[%.#$\[\]\/]/g, (c) => '%' + c.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0'));
+  const dec = (k) => String(k).replace(/%([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+  const encPath = (p) => p.split('/').map(enc).join('/');
+  // A document's own fields live under "_" so that sub-collections (e.g. profile/papers) never mix with them.
   function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
-  let fbReady = null;
-  function firebaseDb() {
-    if (!fbReady) fbReady = (async () => {
+  let rtReady = null;
+  function rtdb() {
+    if (!rtReady) rtReady = (async () => {
       await loadScript(FB + 'firebase-app-compat.js');
-      await loadScript(FB + 'firebase-auth-compat.js');
-      await loadScript(FB + 'firebase-firestore-compat.js');
-      firebase.initializeApp(CFG);
-      const auth = firebase.auth();
-      const user = await new Promise((res) => { const off = auth.onAuthStateChanged((u) => { if (u) { off(); res(u); } else showSignIn(auth); }); });
-      hideSignIn();
-      return { db: firebase.firestore(), user };
+      await loadScript(FB + 'firebase-database-compat.js');
+      firebase.initializeApp({ databaseURL: URL_ });
+      const root = firebase.database();
+      function docRef(path) {
+        const id = path.split('/').pop();
+        const ref = root.ref(encPath(path) + '/_');
+        return {
+          id, path,
+          async get() { const s = await ref.once('value'); const v = s.val(); return { id, exists: v !== null, data: () => (v === null ? undefined : v) }; },
+          async set(data) { await ref.set(clone(data)); },
+          async delete() { await root.ref(encPath(path)).child('_').remove(); },
+          collection: (name) => colRef(path + '/' + name),
+        };
+      }
+      function colRef(path) {
+        const ref = root.ref(encPath(path));
+        return {
+          path,
+          doc: (id) => docRef(path + '/' + (id || rid())),
+          async add(data) { const r = docRef(path + '/' + rid()); await r.set(data); return r; },
+          onSnapshot(cb, err) {
+            const h = (s) => {
+              const v = s.val() || {}, list = [];
+              for (const k of Object.keys(v)) { const d = v[k] && v[k]._; if (d && typeof d === 'object') list.push({ id: dec(k), exists: true, data: () => clone(d) }); }
+              cb({ docs: list, size: list.length, empty: !list.length, metadata: { fromCache: false } });
+            };
+            ref.on('value', h, (e) => { console.error(e); if (err) err(e); });
+            return () => ref.off('value', h);
+          },
+        };
+      }
+      return { doc: docRef, collection: colRef };
     })();
-    return fbReady;
+    return rtReady;
   }
-  function showSignIn(auth) {
-    if (document.getElementById('rrSignIn')) return;
-    const el = document.createElement('div');
-    el.id = 'rrSignIn';
-    el.innerHTML = '<div class="box"><h2>Research Radar</h2><p>Sign in to open the shared library.</p><button class="btn primary" type="button">Sign in with Google</button><p class="err" aria-live="polite"></p></div>';
-    el.querySelector('button').onclick = () => auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch((e) => { el.querySelector('.err').textContent = 'Sign-in failed: ' + (e.code || e.message); });
-    document.body.appendChild(el);
-  }
-  function hideSignIn() { const el = document.getElementById('rrSignIn'); if (el) el.remove(); }
-  window.rrSignOut = () => { if (useFirebase && window.firebase) firebase.auth().signOut().then(() => location.reload()); };
 
   /* ---------- the page asks for what it needs by name ---------- */
   let local = null;
   window.claude = {
     async use(name) {
       if (name === 'db') {
-        if (useFirebase) { try { return (await firebaseDb()).db; } catch (e) { console.error(e); return null; } }
+        if (useFirebase) { try { return await rtdb(); } catch (e) { console.error(e); return null; } }
         return local || (local = localDb());
       }
       if (name === 'user') {
-        if (useFirebase) { try { const { user } = await firebaseDb(); return { id: async () => user.uid, name: async () => user.displayName || user.email }; } catch (e) { return null; } }
-        return { id: async () => 'local', name: async () => 'You' };
+        // One shared notebook: everyone sees everyone's highlights and notes, each marked with who made it.
+        const p = await personReady;
+        return { id: async () => 'shared', name: async () => (PEOPLE.find((x) => x[0] === p) || [p, p])[1] };
       }
       if (name === 'downloads') {
         return { async save({ filename, data }) { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' })); a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); } };
@@ -672,7 +706,7 @@ function renderTabs(){
   `<hr><button id="exportBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Export backup</span></button>`+
   (window.RR_STANDALONE?`<button id="importBtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Import backup</span></button><input type="file" id="importFile" accept="application/json,.json" hidden>`:'')+
   (window.RR_MODE==='local'?`<p class="thesis">Saved in this browser only. Use Export backup to move or keep a copy.</p>`:'')+
-  (window.RR_MODE==='firebase'?`<button onclick="rrSignOut()"><i class="dot" style="background:var(--muted)"></i><span>Sign out</span></button>`:'')+
+  (window.RR_MODE==='firebase'?`<button onclick="rrSignOut()"><i class="dot" style="background:var(--muted)"></i><span>Switch person (${esc(personName(window.RR_PERSON||''))})</span></button>`:'')+
   `<p class="thesis">★ Thesis: Emerging Frontiers in Longtermist Animal Ethics</p>`;
   if(st.tab==='all'){$('#tabs').insertAdjacentHTML('afterbegin','')}
 }
@@ -904,7 +938,7 @@ async function importAll(file){
   flash('Importing…');let n=0;
   const strip=x=>{const y={...x};delete y.id;return y};
   try{
-    for(const i of d.items){if(i&&i.id){await db.collection('items').doc(String(i.id)).set(strip(i));n++}}
+    for(const i of d.items){if(i&&i.id){const x=strip(i);if(!window.RR_KEEP_COMMENTS)delete x.comments;await db.collection('items').doc(String(i.id)).set(x);n++}}
     for(const g of d.digests||[]){if(g&&g.id)await db.collection('digests').doc(String(g.id)).set(strip(g))}
     for(const [id,v] of Object.entries(d.progress||{})){if(v&&typeof v==='object')await db.collection('progress').doc(id).set(v)}
     for(const l of d.lists||[]){if(l&&l.person&&l.itemId)await db.collection('lists').doc(l.person+'__'+l.itemId).set({person:l.person,itemId:l.itemId,added:new Date().toISOString()})}
@@ -977,7 +1011,7 @@ async function savePaper(id,patch){
 async function saveAnno(a){
   if(!uroot)return;
   const id=a.id||('a'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
-  const doc={...a,updated:nowISO()};delete doc.id;if(!doc.created)doc.created=doc.updated;
+  const doc={...a,updated:nowISO()};delete doc.id;if(!doc.created)doc.created=doc.updated;if(!doc.by&&window.RR_PERSON)doc.by=window.RR_PERSON;
   const i=annos.findIndex(x=>x.id===id);if(i>=0)annos[i]={id,...doc};else annos.push({id,...doc});
   await qWrite('a/'+id,()=>annosCol().doc(id).set(doc));
   savePaper(doc.paperId,{lastNote:doc.updated});
@@ -1070,7 +1104,7 @@ function emptyDoc(p){
     <div class="pastezone" id="rdPasteZone" contenteditable="true" role="textbox" aria-label="Paste the paper here" data-ph="Paste the paper here"></div>
     <div class="dropzone" id="rdDrop" tabindex="0" role="button">Or drop a PDF or a saved web page (.html), or click to choose one</div>
     <p class="rd-msg" id="rdDocMsg" aria-live="polite"></p>
-    <p class="rd-msg">PDFs stay on this device. Pasted text and your highlights and notes are saved privately to your account.</p>
+    <p class="rd-msg">PDFs stay on this device. Pasted text, highlights and notes are shared between Aditya and KS. PDFs stay on the device they were added on.</p>
     ${annosFor(R.pid).length?`<p class="rd-msg" style="margin-top:18px">Your ${annosFor(R.pid).length} saved notes are on the right. Highlights reappear once the same PDF or text is added.</p>`:''}</div>`}
 
 /* text mode: pasted article text kept in your private notes store */
@@ -1189,7 +1223,7 @@ function renderSideRd(){
   if(C&&C.kind==='voice')syncMic()}
 function anCard(a,withPaper){
   const p=paperById(a.paperId)||{};
-  return `<div class="an" data-aid="${esc(a.id)}"><div class="meta"><span class="kindtag ${TYPE_CLS[a.type]||''}">${TYPE_LABEL[a.type]||'Note'}</span>${a.type==='highlight'?`<span class="dot" style="background:${COLVAR[a.color]||COLVAR.yellow}"></span>`:''}${a.page?`<span>p. ${a.page}</span>`:''}<span>${fmtDate(a.created)}</span>${withPaper?`<span>· ${esc(p.title||'Untitled paper')}</span>`:''}</div>
+  return `<div class="an" data-aid="${esc(a.id)}"><div class="meta"><span class="kindtag ${TYPE_CLS[a.type]||''}">${TYPE_LABEL[a.type]||'Note'}</span>${a.type==='highlight'?`<span class="dot" style="background:${COLVAR[a.color]||COLVAR.yellow}"></span>`:''}${a.page?`<span>p. ${a.page}</span>`:''}<span>${fmtDate(a.created)}</span>${a.by?`<span class="byp">${esc(personName(a.by))}</span>`:''}${withPaper?`<span>· ${esc(p.title||'Untitled paper')}</span>`:''}</div>
     ${a.quote?`<blockquote data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">${esc(a.quote)}</blockquote>`:''}
     ${a.note?`<div class="txt">${esc(a.note)}</div>`:''}
     <div class="acts">${withPaper?`<button class="lnk" data-jump="${esc(a.id)}" data-paper="${esc(a.paperId)}">Open in paper</button>`:`<button class="lnk" data-edit="${esc(a.id)}">${a.note?'Edit note':'Add note'}</button>`}<button class="lnk danger" data-del="${esc(a.id)}">Delete</button></div></div>`}
