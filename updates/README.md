@@ -1,0 +1,42 @@
+# New papers for Research Radar
+
+`papers.json` is how new papers reach the site. Whenever someone opens the site, it adds any item listed here that it hasn't added before. An item that was added and later deleted on the site isn't brought back. Entries can stay in the file; there's no need to remove old ones.
+
+## Format
+
+```json
+{
+  "updated": "2026-12-28",
+  "items": [
+    {
+      "id": "js-2026-12-fischer-insect-welfare",
+      "kind": "paper",
+      "tab": "animal",
+      "title": "Full title",
+      "by": "Author One, Author Two",
+      "year": "2026",
+      "venue": "Journal name",
+      "url": "https://doi.org/...",
+      "tags": ["Invertebrates", "Moral status"],
+      "summary": "Two or three sentences in your own words on the paper's main claim.",
+      "why": "One sentence on why it matters for the thesis (optional).",
+      "thesis": true,
+      "source": "Journal scan",
+      "added": "2026-12-28"
+    }
+  ]
+}
+```
+
+- **id:** unique and never reused. Use the `js-YYYY-MM-` prefix plus a short slug.
+- **kind:** `paper`, `book`, `video` or `event`.
+- **tab:** `animal` for animal ethics, `mind` for consciousness, metaethics, ontology and simulation, or `interest` for nearby work that might interest you.
+- **thesis:** `true` when the item bears on the thesis, "Emerging Frontiers in Longtermist Animal Ethics": invertebrates, wild animal welfare, AI and animals, longtermism, space and s-risks.
+- **tags**, drawn from: Wild animal welfare, Wild animals, Farmed animals, Companion animals, Invertebrates, AI and animals, Digital minds, Longtermism, S-risks, Space governance, Moral status, Sentience, Consciousness, Metaethics, Simulation, Animal law & policy, Effective altruism, Welfare biology.
+- **summary:** written in your own words. Never copy the abstract.
+
+## Journals and sources to scan
+
+Journals: Journal of Applied Philosophy, Ethics, Philosophy & Public Affairs, Journal of Moral Philosophy, Utilitas, Philosophical Studies, Ethical Theory and Moral Practice, Journal of Agricultural and Environmental Ethics, Environmental Ethics, Ethics, Policy & Environment, Animal Sentience, Between the Species, Journal of Animal Ethics, Politics and Animals, Philosophy & Technology, AI and Ethics, Mind & Language, Journal of Consciousness Studies.
+
+Other sources: PhilPapers (Animal Ethics; Moral Status of Animals), PhilArchive new submissions, Global Priorities Institute and Forethought working papers, the Wild Animal Initiative research page, and Rethink Priorities reports.

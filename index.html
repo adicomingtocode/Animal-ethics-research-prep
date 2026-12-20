@@ -1023,6 +1023,22 @@ async function importAll(file){
       for(const a of d.mine.annotations||[])if(a&&a.id)await annosCol().doc(String(a.id)).set(strip(a));
       for(const [id,t] of Object.entries(d.mine.texts||{}))if(typeof t==='string')await uroot.collection('texts').doc(id).set({text:t})}
     flash(`Imported ${n} items and your notes.`)}catch(e){flash('Import stopped: '+(e&&(e.code||e.message)||'error'))}}
+let updatesPulled=false;
+async function pullUpdates(){
+  if(updatesPulled||!db)return;updatesPulled=true;
+  let u;try{const r=await fetch('updates/papers.json',{cache:'no-store'});if(!r.ok)return;u=await r.json()}catch{return}
+  const list=(u&&Array.isArray(u.items))?u.items:[];if(!list.length)return;
+  const seen=new Set();try{await new Promise(res=>{const off=db.collection('imported').onSnapshot(s=>{s.docs.forEach(d=>seen.add(d.id));res();try{off&&off()}catch{}},()=>res())})}catch{}
+  const have=new Set(items.map(i=>i.id)),norm=x=>String(x||'').trim().toLowerCase();
+  const titles=new Set(items.map(i=>norm(i.title)));let n=0;
+  for(const it of list){
+    if(!it||!it.id||!it.title||seen.has(String(it.id)))continue;
+    const id=String(it.id);
+    if(!have.has(id)&&!titles.has(norm(it.title))){const x={...it};delete x.id;x.source=x.source||'Journal scan';x.added=x.added||new Date().toISOString();
+      try{await db.collection('items').doc(id).set(x);n++}catch{return}}
+    try{await db.collection('imported').doc(id).set({at:new Date().toISOString()})}catch{}
+  }
+  if(n)flash(`${n} new paper${n>1?'s':''} added from the latest scan.`)}
 function fromHash(){const h=location.hash.slice(1);if(TABS.some(t=>t.id===h))st.tab=h}
 window.addEventListener('hashchange',()=>{fromHash();renderAll()});
 fromHash();renderTabs();if(st.tab!=='overview'&&st.tab!=='notes')renderSide();else $('#main').classList.add('wide');
@@ -1034,6 +1050,7 @@ fromHash();renderTabs();if(st.tab!=='overview'&&st.tab!=='notes')renderSide();el
   startNotes();
   db.collection('items').onSnapshot(s=>{
     items=s.docs.map(d=>({id:d.id,...d.data()}));
+    if(!s.metadata.fromCache)pullUpdates();
     if(!s.metadata.fromCache)clearTimeout(timer);
     if(!items.length&&!s.metadata.fromCache)$('#list').innerHTML='<div class="empty">No items yet.</div>';
     renderAll();
