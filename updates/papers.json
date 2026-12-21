@@ -3379,6 +3379,2395 @@
    "source": "PHAIR",
    "added": "2026-12-21",
    "why": "Uses cephalopod cognition as a comparison case for AI agency, which links invertebrate minds to AI's moral and agential status."
+  },
+  {
+   "id": "js-2026-12-fischer-interspecies-welfare-comparisons",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "Interspecies Welfare Comparisons",
+   "by": "Bob Fischer",
+   "year": "2026",
+   "venue": "Philosophy Compass",
+   "url": "https://doi.org/10.1111/phc3.70078",
+   "tags": [
+    "Moral status",
+    "Sentience",
+    "Welfare biology",
+    "Effective altruism"
+   ],
+   "summary": "A survey of the young literature on judging whether a member of one species is better or worse off than a member of another. Fischer separates such comparisons from the questions of how to assess an individual's welfare and how to weight moral considerations, offers a simple model for extending welfare comparisons across species, and reviews the problem of finding comparable scales and the proposals for estimating relative welfare ranges. He closes with the open conceptual and practical problems and how philosophers can help build an interdisciplinary framework.",
+   "why": "Cross-species welfare comparison is the bottleneck for prioritising invertebrates and wild animals against other beneficiaries.",
+   "thesis": true,
+   "source": "Year review 2026",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-fischer-invertebrate-research-guidance",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "Ethical guidance for invertebrate research",
+   "by": "Bob Fischer, Meghan Barrett, Brendan Parent, Alexandra K. Schnell, Jeff Sebo",
+   "year": "2026",
+   "venue": "Biology Direct",
+   "url": "https://doi.org/10.1186/s13062-026-00963-5",
+   "tags": [
+    "Invertebrates",
+    "Sentience",
+    "Animal law & policy",
+    "Moral status"
+   ],
+   "summary": "The authors argue that a realistic possibility of sentience, not proof of it, is enough to justify proportionate welfare precautions for invertebrates used in research. They urge researchers, institutions and governments to adopt voluntary best-practice guidance now, suggest the US Guide for the Care and Use of Laboratory Animals add 'may'-level invertebrate guidance in its next revision, and call for taxon-specific oversight and more research on housing, handling, anaesthesia and euthanasia.",
+   "why": "A concrete policy application of precautionary reasoning about invertebrate sentience.",
+   "thesis": true,
+   "source": "Year review 2026",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-moret-navigating-ai-animal-alignment",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "Navigating AI-Animal Alignment: A Reply to Coghlan and Parker",
+   "by": "Adrià Moret, Yip Fai Tse, Soenke Ziesche, Peter Singer",
+   "year": "2026",
+   "venue": "Philosophy & Technology",
+   "url": "https://doi.org/10.1007/s13347-026-01049-w",
+   "tags": [
+    "AI and animals",
+    "Moral circle",
+    "Longtermism"
+   ],
+   "summary": "Replying to Coghlan and Parker's critique, the authors say their earlier focus on only 'basic' alignment of AI with animal welfare reflected practical constraints, not a principled ceiling. They accept that the degree of alignment can vary by application and defend an incrementalist path that goes beyond basic alignment wherever possible, pointing to animal welfare's inclusion in Claude's constitution as evidence that this is feasible.",
+   "why": "Central exchange on how far AI systems should be aligned with animals' interests.",
+   "thesis": true,
+   "source": "Year review 2026",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-moret-sebo-model-spec-commitments",
+   "kind": "report",
+   "tab": "animal",
+   "title": "Animal Welfare and AI Welfare Candidate Commitments for Model Specs and Constitutions",
+   "by": "Adrià Moret, Jeff Sebo",
+   "year": "2026",
+   "venue": "NYU Center for Mind, Ethics, and Policy (policy brief)",
+   "url": "https://sites.google.com/view/adriamoret/research",
+   "tags": [
+    "AI and animals",
+    "Digital minds",
+    "Sentience",
+    "Moral circle"
+   ],
+   "summary": "A policy brief proposing commitments AI developers could write into model specs and constitutions so that models give proportionate weight to animals and to AI systems that are sentience candidates. It asks for evidence-based reasoning about sentience and consistent treatment of like cases, and sets out two routes to implementation: revising existing commitments and adding new ones, with examples, testing and iteration.",
+   "why": "Turns AI-animal and AI-welfare alignment into concrete wording for frontier-lab governing documents.",
+   "thesis": true,
+   "source": "Year review 2026",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-tse-moret-ai-alignment-including-animals",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "AI Alignment: The Case for Including Animals",
+   "by": "Yip Fai Tse, Adrià Moret, Soenke Ziesche, Peter Singer",
+   "year": "2025",
+   "venue": "Philosophy & Technology",
+   "url": "https://doi.org/10.1007/s13347-025-00979-1",
+   "tags": [
+    "AI and animals",
+    "Moral circle",
+    "Longtermism",
+    "S-risks"
+   ],
+   "summary": "The paper argues that mainstream alignment methods such as RLHF, Constitutional AI and deliberative alignment largely ignore non-human animals, creating near- and long-term risks to their welfare. Since preventing harm to animals is strongly justified when it costs little, AI should at least be aligned with a basic concern for animal welfare; the authors propose low-cost principles that labs and governments could adopt now.",
+   "why": "The target paper of the 2026 Coghlan–Parker exchange and a founding text for AI-animal alignment.",
+   "thesis": true,
+   "source": "Year review 2026",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-public-lecture-welcome-talk",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Public lecture (welcome talk)",
+   "by": "Peter Singer",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status",
+    "Effective altruism"
+   ],
+   "summary": "Public opening lecture by the philosopher Peter Singer, launching the 2025 meeting. (Programme listing only; summary inferred from the title.)",
+   "why": "A public lecture by Singer at the main animal-psychology meeting connects the philosophical expansion of the moral circle to the empirical research there.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-keynote-talk",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Keynote talk (Christopher Hopwood)",
+   "by": "Christopher Hopwood",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Keynote by Christopher Hopwood (University of Zurich), whose programme centres on the personality and psychology of vegetarians and vegans. (Programme lists the speaker only; summary inferred from the speaker's research area.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-promoting-and-supporting-plant-forward-diets",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Promoting and Supporting Plant-forward Diets",
+   "by": "João Graça, Rebecca Gregson, John Hoeks, Matthew Ruby",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on psychological levers for moving people toward plant-forward eating. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-winning-strategies-to-change-menus-in",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Winning Strategies to Change Menus in Schools, Universities and Hospitals",
+   "by": "Daniel Braune, Colette Fox, Joanna Randall, Carolina Mesquita",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals",
+    "Animal law & policy"
+   ],
+   "summary": "Session on institutional advocacy for changing public-sector menus toward plant-based options. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-individual-differences-in-veganism",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Individual Differences in Veganism",
+   "by": "Sada Rice, Laura Salmivaara, Dalila Virgolini, Pierce Veitch",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on personality and individual-difference predictors of veganism. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-animals-in-art-and-media",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Animals in Art and Media",
+   "by": "Benjamin Hunt, Bridget Irving, Bronwen Wilson, Augusta Gaspar",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral status"
+   ],
+   "summary": "Session on how animals are depicted in art and media, and what that does to attitudes. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-veg-nism-beyond-the-plate-how",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Veg*nism Beyond the Plate: How Diets Shape Activism and Moral Expansiveness",
+   "by": "Elise Hankins, Daniel Martin, Kathryn Francis, Annayah Prosser",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral spillover",
+    "Farmed animals"
+   ],
+   "summary": "Symposium on whether vegetarian and vegan diets go with wider activism and with a more expansive moral circle. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "It addresses moral expansiveness and possible spillover from dietary change to wider moral concern.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-translating-research-to-advocacy-an-applied",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Translating Research to Advocacy: an Applied Workshop",
+   "by": "Chris Bryant",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Effective altruism"
+   ],
+   "summary": "Practical workshop on turning animal-psychology findings into advocacy practice. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-blitz-talks-day-2",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Blitz talks (Day 2)",
+   "by": "Ali Ladak, Federico Crisetig, Lukas Jasiunas, Melda Kelemcisoy, Michal Roth, Miranda Heath, Rana Qarooni, Billie Groom",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [],
+   "summary": "Short blitz presentations on assorted topics. (Programme lists presenters only; topics not given.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-effective-animal-advocacy",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Effective Animal Advocacy",
+   "by": "Alina Salmen, Zuzana Šperlová, Helen Maitland, Andrea Polanco, Courtney Dillard",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Effective altruism",
+    "Farmed animals"
+   ],
+   "summary": "Session on evidence about which animal advocacy strategies work. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-metascience-and-research-improvement",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Metascience and Research Improvement",
+   "by": "Cynthia Naydani, Thomas Manandhar-Richardson, Abby Couture",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [],
+   "summary": "Session on research quality and metascience in human–animal relations research. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-aquatic-animal-advocacy",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Aquatic Animal Advocacy",
+   "by": "Giulia Malerbi, Santiago Pintos, Wasseem Emam",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Sentience",
+    "Moral circle"
+   ],
+   "summary": "Session on advocacy for fish and other aquatic animals, a neglected group. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "Aquatic animals are a neglected frontier of the moral circle, numerous and often excluded from concern.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-vegan-prejudice",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Vegan Prejudice",
+   "by": "Sam Vellana, Jemma Morgan, Dominika Adamczyk",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on prejudice and stereotyping aimed at vegans. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-technology-and-the-future",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Technology and the Future",
+   "by": "Antonia Gefahrt, Ruşen Ali Sayat, Oscar Horta",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Longtermism",
+    "AI and animals",
+    "Wild animal welfare"
+   ],
+   "summary": "Session on how future technologies could change human–animal relations; one speaker, Oscar Horta, is known for work on wild animal suffering. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "This session points directly at technology and the long-run future of animals; individual talks are worth tracking down.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-animal-advocacy-in-turbulent-times-can",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Animal Advocacy in Turbulent Times: Can the Right Be Right for Animals",
+   "by": "Tobias Leenaert, Maria Ioannidou, Kristof Dhont, Chris Bryant (discussant)",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals",
+    "Moral circle"
+   ],
+   "summary": "Symposium on whether animal advocacy can win support from the political right, given the ideological roots of speciesism. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-beyond-borders-human-animal-relationships-across",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Beyond Borders: Human–Animal Relationships Across Cultures",
+   "by": "Deb Kelemen, Katja Liebal, Magie Junker, Karri Neldner",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Cross-cultural symposium on how human–animal relationships and concern for animals vary between societies. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-tradition-experience-and-animals",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Tradition, Experience, and Animals",
+   "by": "Elli Stourna, Agnieszka Kosla, Ondine Sherman",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Religion & animals"
+   ],
+   "summary": "Session on how tradition and lived experience shape treatment of animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-ideology-philosophy-and-social-movements",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Ideology, Philosophy, and Social Movements",
+   "by": "Emilia Leese, Aleksandra Rabinovitch, Connor Jackson, Elena Bossini",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral status"
+   ],
+   "summary": "Session on ideological and philosophical currents in the animal movement. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-eating-and-using-animals-how-moral",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Eating and using animals: How moral concern develops across the lifespan",
+   "by": "Jared Piazza, Luke McGuire, Noemi Thiede, Elise Hankins",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle",
+    "Farmed animals"
+   ],
+   "summary": "Symposium on how moral concern for animals used for food and other purposes changes from childhood into adulthood. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "It tracks how the moral circle for animals develops across the lifespan, which bears on whether it can be widened.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-beyond-meat-consumption-human-animal-interaction",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Beyond meat consumption: Human-Animal interaction",
+   "by": "Christophe Gagné, Roxanne Hawkins, Luiz Silva Souza, Claudia Suarez",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Companion animals"
+   ],
+   "summary": "Session on human–animal interaction outside food contexts. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-the-law-and-animal-protection",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: The Law and Animal Protection",
+   "by": "Helena Marino Lettieri de Campos, Maja Klubińska, Charlotte Edgar, Mary Wakeham",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Animal law & policy"
+   ],
+   "summary": "Session on legal protection of animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-meat-reduction",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Meat Reduction",
+   "by": "Sophie Hearn, Ben De Groeve, Lotte de Lint, Rosaly Severijns",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on interventions and determinants of reduced meat eating. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-advocacy-and-the-media",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Advocacy and the Media",
+   "by": "Marika Bell, Melanie Joy",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Talks on media strategy in animal advocacy, including a one-hour talk by Melanie Joy (who coined the term carnism). (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-to-care-or-not-to-care",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: To Care or Not to Care: Understanding the Psychology of Concern for Animals",
+   "by": "Anna Pörnbacher, Bastian Jaeger, Stefan Leach, Joshua Rottman",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Symposium on what predicts whether people extend moral concern to animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "It studies the psychology of who gets moral concern, which is central to moral-circle expansion.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-understanding-specialist-perspectives",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Understanding Specialist Perspectives",
+   "by": "Eva Read, Jenny Mace, Michelle Jacqueline Kmetec, Annalyse Ellis",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [],
+   "summary": "Session on how professionals and specialists who work with animals view them. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-milk-mind-and-behavior-the-psychology",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Milk, Mind, and Behavior: The Psychology Behind Dairy Consumption and Reduction",
+   "by": "Ivy Gilbert, Julie Pedersen, Maria Ioannidou, Charlotte Flores",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals",
+    "Moral status"
+   ],
+   "summary": "Symposium on the psychology of dairy consumption, including mind denial toward dairy cows, and on how to reduce it. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-translating-the-science-of-meat-reduction",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Translating the Science of Meat Reduction to Effective Advocacy",
+   "by": "Maxim Trenkenschuh, Jenni Sandro, Nicholas Tan, Courtney Dillard (discussant)",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "Symposium on applying meat-reduction research in advocacy campaigns. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-animal-product-alternatives",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Animal Product Alternatives",
+   "by": "Fatma Sueda Evirgen, Laura Gagliardi, Sarah Gradidge, Cristina Zogmaister",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on consumer psychology of plant-based and cultivated alternatives. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-power-structures-and-advocacy",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Power Structures and Advocacy",
+   "by": "Maneesha Deckha, Emma Cepeda Mouriño, Javiera Farga",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Animal law & policy"
+   ],
+   "summary": "Session on power, institutions and critical perspectives in animal advocacy. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-born-biased-how-speciesism-develops-in",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Born Biased? How Speciesism Develops in the Human Mind",
+   "by": "Alexander Carter, Luke McGuire, Tina Bagus",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Developmental symposium on whether speciesism is present early or acquired. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "Whether speciesism is innate or learned decides how far the moral circle can realistically expand.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-attitudes-towards-fish-consumption",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Attitudes Towards Fish Consumption",
+   "by": "Leonie C. Peiffer, Maja Cullen, Leyla De Amicis",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Sentience",
+    "Farmed animals"
+   ],
+   "summary": "Session on why people view eating fish differently from eating other animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "Fish are a numerically huge and morally neglected group at the edge of the moral circle.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-science-and-advocacy",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Science and Advocacy",
+   "by": "Willem Sleegers, Matt Backhouse, Elena Nalon, Marielle Stel",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Effective altruism"
+   ],
+   "summary": "Session on how scientific evidence can inform animal advocacy. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-mind-perception-and-moral-concern",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Mind Perception and Moral Concern",
+   "by": "Charlie Crimston, Sinead Cleary, Michael Philipp, Maria Suñol",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status",
+    "Sentience"
+   ],
+   "summary": "Session on how attributing minds to animals relates to moral concern for them. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "Mind perception drives moral-circle inclusion of animals and, by extension, of novel minds such as AIs.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-caring-for-companion-animals",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Caring for Companion Animals",
+   "by": "Andrew Knight, Billy Nicholles, Claire Lucie Sonck, Lucia Gräschke",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Companion animals"
+   ],
+   "summary": "Session on welfare and care of companion animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-developmental-approaches",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Developmental Approaches",
+   "by": "Teresa Schenk, Magie Junker, Wen Zhou, Erin R. Hahn",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Session on how children think about animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-blitz-talks-day-4",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Blitz talks (Day 4)",
+   "by": "Alexander Bauer, Carla Genevieve Webb, Lesley Jessiman, Marcus Vinicius Neves, Mia Silfver, Minna Kanerva, Özgün Özakay, Sue O'Neill",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [],
+   "summary": "Short blitz presentations on assorted topics. (Programme lists presenters only; topics not given.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-ten-years-of-the-meat-paradox",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Ten years of the Meat Paradox: What we know (and don't know) about omnivores eating animals",
+   "by": "Steve Loughnan",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Farmed animals",
+    "Moral status"
+   ],
+   "summary": "Keynote reviewing a decade of research on the meat paradox: how people who care about animals still eat them, and the psychological strategies that make this possible. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-swimming-in-sentience-a-deep-dive",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Swimming in sentience: A deep dive into the inner lives of fish",
+   "by": "Ryuji Chua",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Sentience",
+    "Moral circle"
+   ],
+   "summary": "Keynote making the case for rich fish sentience and its implications for how fish are treated. (Programme listing only; summary inferred from the title.)",
+   "why": "Fish sentience is a key case at the edge of the moral circle, and the step from fish toward invertebrates.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-humans-other-animals-where-did-we",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Humans & other animals: Where did we go wrong?",
+   "by": "Seb Alex",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals",
+    "Moral status"
+   ],
+   "summary": "Keynote by an activist (founder of a Middle East vegan society) on how humanity's relationship with other animals went wrong. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-collaborative-research-a-win-win-for",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Collaborative research: A win/win for academics and advocates",
+   "by": "Mamta Jain Valderrama, Andie Thompkins, Michael Johnston",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Effective altruism"
+   ],
+   "summary": "Mercy For Animals symposium arguing that partnerships between researchers and advocacy groups benefit both. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-teaching-vegan-sociology-invited-symposium",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Teaching vegan sociology (invited symposium)",
+   "by": "Matthew Cole, Jessica Greenebaum, Kate Stewart, Zoei Sutton, Corey Wrenn",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Symposium on teaching vegan sociology, with short talks on distance learning, intersectionality, patchwork assessment, methods and classic theory. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-10-vegan-things-i-changed-my",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "10 vegan things I changed my mind about in 20 years of activism",
+   "by": "Tobias Leenaert",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "A veteran advocate reflects on the strategic beliefs about vegan advocacy that they revised over two decades. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-measuring-the-effectiveness-of-nonviolent-grassroots",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Measuring the effectiveness of nonviolent grassroots activism: The devil is in the details",
+   "by": "Courtney Dillard",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Effective altruism"
+   ],
+   "summary": "Argues that judging whether grassroots animal activism works depends heavily on methodological detail. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-resolving-the-masculinity-dilemma-identifying-subtypes",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Resolving the masculinity dilemma: Identifying subtypes of male meat consumers with latent profile analysis",
+   "by": "Lauren Camilleri (presenter as listed in online-session schedule)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Uses latent profile analysis to identify distinct types of male meat eaters, which matters for tailoring meat-reduction messages. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-a-prejudice-based-speciesism-intervention-reducing",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "A prejudice-based speciesism intervention: Reducing people's speciesist attitudes and hurtful behaviours toward animals",
+   "by": "Marielle Stel (presenter as listed in online-session schedule)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Tests an intervention that treats speciesism as a form of prejudice to reduce speciesist attitudes and harmful behaviour toward animals. (Programme listing only; summary inferred from the title.)",
+   "why": "Speciesism-reduction interventions are a direct lever for moral-circle expansion.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-effect-of-masculine-evaluation-on-the",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Effect of masculine evaluation on the willingness to eat meat in a Chinese male sample",
+   "by": "Qirui Tian (presenter as listed in online-session schedule)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Examines whether concerns about being judged masculine shape Chinese men's willingness to eat meat. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-record-recall-reflect-a-qualitative-examination",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Record, recall, reflect: A qualitative examination of compassion fatigue in Toronto zoo staff",
+   "by": "Krischan da Bemister (presenter as listed in online-session schedule)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Wild animals"
+   ],
+   "summary": "Qualitative study of compassion fatigue among zoo workers caring for captive animals. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-complex-moral-challenges-to-multispecies",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The complex moral challenges to multispecies justice and sustainable biodiversity",
+   "by": "Michaela Weiffenbach (presenter as listed in online-session schedule)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Wild animals",
+    "Moral circle"
+   ],
+   "summary": "Discusses the tensions between justice for individual animals across species and biodiversity conservation goals. (Programme listing only; summary inferred from the title.)",
+   "why": "Multispecies justice versus conservation is the core tension in wild animal ethics.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-animal-rights-veganism-and-latin-america",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Animal rights, veganism and Latin America: How different campaigns have impacted the public opinion",
+   "by": "Ignacia Uribe (presenter as listed in online-session schedule)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/psychology/files/2023/06/AAC23ONLINE_sessions.pdf",
+   "tags": [
+    "Farmed animals",
+    "Animal law & policy"
+   ],
+   "summary": "Looks at how different animal-rights and vegan campaigns in Latin America have shifted public opinion. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-children-s-pro-social-action-towards",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Children's pro-social action towards animals",
+   "by": "Not listed on programme page (session chair: Luke McGuire & Jared Piazza (Symposium 1: How children value animal life))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Looks at whether and how children act to help animals. (Programme listing only; summary inferred from the title.)",
+   "why": "Developmental origins of concern for animals bear on how far the moral circle can be widened.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-adolescence-a-critical-period-for-emerging",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Adolescence: A critical period for emerging speciesism?",
+   "by": "Not listed on programme page (session chair: Luke McGuire & Jared Piazza (Symposium 1: How children value animal life))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Proposes that speciesist attitudes emerge or harden during adolescence. (Programme listing only; summary inferred from the title.)",
+   "why": "Pins down when speciesism develops, which is relevant to moral-circle expansion strategies.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-children-s-perceptions-of-animals-and",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Children's perceptions of animals and other entities: Caring, liking and knowing",
+   "by": "Not listed on programme page (session chair: Luke McGuire & Jared Piazza (Symposium 1: How children value animal life))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Compares how children care about, like and know about animals versus other kinds of entities. (Programme listing only; summary inferred from the title.)",
+   "why": "Children's moral concern for different kinds of entities bears on the developmental basis of the moral circle.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-children-are-less-self-serving-than",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Children are less self-serving than adults in their concern for animals we eat",
+   "by": "Not listed on programme page (session chair: Luke McGuire & Jared Piazza (Symposium 1: How children value animal life))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Moral circle",
+    "Farmed animals"
+   ],
+   "summary": "Suggests children are less likely than adults to discount farmed animals' moral worth in self-serving ways. (Programme listing only; summary inferred from the title.)",
+   "why": "Suggests speciesism toward farmed animals is partly learned, which bears on moral-circle expansion.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-polish-children-prioritize-humans-over-animals",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Polish children prioritize humans over animals less than Polish adults do",
+   "by": "Not listed on programme page (session chair: Luke McGuire & Jared Piazza (Symposium 1: How children value animal life))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "A Polish-sample finding that children give less priority to humans over animals than adults do. (Programme listing only; summary inferred from the title.)",
+   "why": "Cross-cultural evidence that the human-over-animal priority is partly learned.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-relational-climate-and-plant-forward-diets",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Relational climate and plant-forward diets",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 1: Social barriers to meat reduction))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Looks at how the climate of close relationships supports or hinders plant-forward eating. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-traditional-vegetarians-improving-attitudes-toward",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The traditional vegetarians – improving attitudes toward vegetarians through emphasizing similarities between vegetarianism and traditional fasting",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 1: Social barriers to meat reduction))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Tests whether framing vegetarianism as similar to traditional religious fasting improves attitudes toward vegetarians. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-negative-affect-and-gender-differences-in",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Negative affect and gender differences in defensiveness toward plant-based eating",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 1: Social barriers to meat reduction))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Examines how negative emotion and gender relate to defensiveness about plant-based eating. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-how-do-we-persuade-existing-meat",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "How do we persuade existing meat-reducers to encourage their friends and family to also adopt more-plant-based diets?",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 1: Social barriers to meat reduction))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Asks how to turn people already cutting meat into advocates within their social networks. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-how-vegans-and-vegetarians-negotiate-eating",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "How vegans and vegetarians negotiate eating-related social norm conflicts in their social networks",
+   "by": "Not listed on programme page (session chair: Leyla De Amicis (Symposium 2: Communication strategies to reduce animal-product consumption))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Looks at how vegetarians and vegans handle norm clashes about food with people around them. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-vegans-emotional-journeys-and-creative-practices",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Vegans’ emotional journeys and creative practices to get along with non-vegan romantic partners",
+   "by": "Not listed on programme page (session chair: Leyla De Amicis (Symposium 2: Communication strategies to reduce animal-product consumption))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Explores how vegans manage emotional and practical tensions with non-vegan partners. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-cheese-paradox-the-psychology-of",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The Cheese Paradox: the psychology of non-meat animal product consumption and what we can learn from it",
+   "by": "Not listed on programme page (session chair: Leyla De Amicis (Symposium 2: Communication strategies to reduce animal-product consumption))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals",
+    "Moral status"
+   ],
+   "summary": "Extends the meat paradox to dairy, asking how vegetarians justify eating cheese despite caring about animals (presented by Devon Docherty per the Kent news report). (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-institutional-change-a-guide-to-effective",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Institutional Change: a guide to effective animal advocacy through institutional changemaking",
+   "by": "Not listed on programme page (session chair: Leyla De Amicis (Symposium 2: Communication strategies to reduce animal-product consumption))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "Practical guidance on advocating for animals by changing institutions rather than individuals. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-overcoming-barriers-to-becoming-staying-veg",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Overcoming barriers to becoming & staying veg*n",
+   "by": "Not listed on programme page (session chair: Jared Piazza (Session 2: New perspectives on vegetarianism & veganism))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Covers obstacles to adopting and keeping a vegetarian or vegan diet. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-would-you-rather-be-born-a",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Would you rather be born a dairy or beef calf?",
+   "by": "Not listed on programme page (session chair: Jared Piazza (Session 2: New perspectives on vegetarianism & veganism))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals",
+    "Moral status"
+   ],
+   "summary": "Compares people's judgments about the welfare of dairy and beef calves. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-animal-people-exploring-world-views-moral",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Animal people: exploring world views, moral frameworks and lived experiences with animals",
+   "by": "Not listed on programme page (session chair: Jared Piazza (Session 2: New perspectives on vegetarianism & veganism))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Moral status"
+   ],
+   "summary": "Explores the worldviews and moral frameworks of people who work closely with animals. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-should-cats-and-dogs-go-vegan",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Should cats and dogs go vegan?",
+   "by": "Not listed on programme page (session chair: Jared Piazza (Session 2: New perspectives on vegetarianism & veganism))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Companion animals"
+   ],
+   "summary": "Considers whether companion cats and dogs can or should be fed vegan diets. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-research-and-politics-of-animal-sanctuaries",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Research and politics of animal sanctuaries",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 3: Sociological perspectives on our relationships with other animals))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Discusses research on, and the politics of, animal sanctuaries. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-vegan-standpoint-theory-a-learned-oppositional",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Vegan standpoint theory: A learned oppositional consciousness",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 3: Sociological perspectives on our relationships with other animals))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Proposes a vegan standpoint theory in which veganism produces a learned critical consciousness. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-something-fishy-in-the-civilizing-process",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Something fishy in the civilizing process",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 3: Sociological perspectives on our relationships with other animals))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Sentience",
+    "Wild animals"
+   ],
+   "summary": "Applies Elias's 'civilizing process' to recreational fishing and the treatment of fish. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-animal-abuse-as-a-strategy-of",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Animal abuse as a strategy of coercive control",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson (Session 3: Sociological perspectives on our relationships with other animals))",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1291",
+   "tags": [
+    "Companion animals"
+   ],
+   "summary": "Examines abuse of animals as a tool of coercive control in domestic abuse. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-animal-welfare-making-a-greater-difference",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Animal welfare: Making a greater difference in helping farmed animals.",
+   "by": "Not listed on programme page (session chair: Daniela Waldhorn, Invited Symposium 4: Neglected animals)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "Considers how to have more impact in improving farmed animal welfare. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-wild-animal-welfare-attitudes-scale",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "Measuring Wild Animal Welfare Attitudes: The Attitudes Towards Wild Animal Welfare Scale",
+   "by": "Willem W. A. Sleegers, David Moss, William H. B. McAuliffe, David Reinstein, Daniela R. Waldhorn",
+   "year": "2025",
+   "venue": "Psychology of Human-Animal Intergroup Relations (journal), 2025; presented at PHAIR 2023 as 'Development of an attitudes scale towards wild animal welfare'",
+   "url": "https://doi.org/10.5964/phair.17951",
+   "tags": [
+    "Wild animal welfare",
+    "Wild animals",
+    "Welfare biology"
+   ],
+   "summary": "Develops and validates a four-factor scale of public attitudes to helping wild animals, which held up across four studies and predicted donations to a wild animal charity. (Match between talk and paper inferred from the Rethink Priorities-chaired symposium and identical topic.)",
+   "why": "It gives an empirical measure of public receptiveness to intervening for wild animal welfare.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-psychological-barriers-to-a-rodenticide-free",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Psychological barriers to a rodenticide-free world",
+   "by": "Not listed on programme page (session chair: Daniela Waldhorn, Invited Symposium 4: Neglected animals)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Wild animals",
+    "Wild animal welfare",
+    "Moral circle"
+   ],
+   "summary": "Examines the psychological obstacles to replacing rodenticides with more humane rodent control. (Programme listing only; summary inferred from the title.)",
+   "why": "Rodents killed by poison are a large, neglected population of wild and liminal animals.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-choosing-empathy-for-animals-a-motivational",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Choosing empathy for animals: A motivational account",
+   "by": "Not listed on programme page (session chair: Jared Piazza, Session 4: Animal perceptions and meat consumption)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Argues that empathy for animals is partly a motivated choice, not an automatic response. (Programme listing only; summary inferred from the title.)",
+   "why": "If empathy for animals is chosen, strategies for moral-circle expansion can target motivation.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-social-identification-with-animals-testing-its",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Social identification with animals: Testing its implications for attitudes towards nature, intergroup relations, and human well-being",
+   "by": "Not listed on programme page (session chair: Jared Piazza, Session 4: Animal perceptions and meat consumption)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Tests whether identifying with animals as an ingroup relates to attitudes toward nature, intergroup attitudes and well-being. (Programme listing only; summary inferred from the title.)",
+   "why": "Social identification with animals is a mechanism for including them in the moral circle.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-meat-conflicts-livestock-farmers-face-navigating",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "'Meat conflicts' livestock farmers face: Navigating animal attachments and emerging animal-product alternatives",
+   "by": "Not listed on programme page (session chair: Jared Piazza, Session 4: Animal perceptions and meat consumption)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Explores tensions between livestock farmers' attachment to their animals and pressure from new alternatives to animal products. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-heroes-and-villains-message-frames-gender",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Heroes and Villains: Message Frames, Gender and Eating Identity as Predictors of Meat Reduction Intentions",
+   "by": "Not listed on programme page (session chair: Jared Piazza, Session 4: Animal perceptions and meat consumption)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Tests how hero/villain message framing, gender and eating identity predict intentions to cut meat. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-meat-analogs-and-the-premium-for",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Meat analogs and the premium for moral disengagement in meat",
+   "by": "Not listed on programme page (session chair: Josh Milburn, Session 5: Meat alternatives)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Looks at whether consumers pay a premium for real meat because it lets them morally disengage, compared with meat analogs. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-selling-competitive-plant-based-meat-might",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Selling competitive plant-based meat might not be enough",
+   "by": "Not listed on programme page (session chair: Josh Milburn, Session 5: Meat alternatives)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Argues that price- and taste-competitive plant-based meat may not by itself displace animal meat. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-animal-representation-in-the-commercial-advertising",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Animal representation in the commercial advertising of meat alternatives",
+   "by": "Not listed on programme page (session chair: Josh Milburn, Session 5: Meat alternatives)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Analyses how animals are portrayed in adverts for meat alternatives. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-can-we-have-our-cow-and",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Can we have our cow and eat her too?",
+   "by": "Not listed on programme page (session chair: Josh Milburn, Session 5: Meat alternatives)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Asks whether people can keep caring for animals while still eating them, or whether alternatives remove the conflict. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-attitudes-toward-vegetarians-and-vegetarians-perceptions",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Attitudes toward vegetarians and vegetarians' perceptions of their treatment by others",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Symposium 5: Vegetarian diets and mental health)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Covers attitudes toward vegetarians and how vegetarians feel they are treated. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-perceived-treatment-by-others-as-a",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Perceived treatment by others as a function of diet is related to the well-being of vegetarians",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Symposium 5: Vegetarian diets and mental health)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Links vegetarians' perceived mistreatment to their well-being. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-meta-analysis-of-personality-traits-and",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Meta-analysis of personality traits and vegetarian diet",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Symposium 5: Vegetarian diets and mental health)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Meta-analysis of personality differences between vegetarians and meat eaters. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-vystopia-the-distress-of-being-vegetarian",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Vystopia: The distress of being vegetarian in an omnivorous world",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Symposium 5: Vegetarian diets and mental health)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Describes the distress of being vegetarian or vegan in a meat-eating society ('vystopia'). (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-cognitive-dissonance-as-a-potential-explanation",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Cognitive dissonance as a potential explanation for the link between depression and vegetarian diet",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Symposium 5: Vegetarian diets and mental health)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Proposes cognitive dissonance as the link between vegetarianism and depression. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-mapping-the-animal-industrial-complex-lobbying",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Mapping the animal industrial complex lobbying in Spain: Three paradigmatic coalitions",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Session 6: Advocacy, law and stakeholders)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Animal law & policy",
+    "Farmed animals"
+   ],
+   "summary": "Maps three main coalitions through which animal industries lobby in Spain. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-lobbying-against-compassion-the-defense-of",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Lobbying against compassion: The \"defense\" of bullfighting in Spain",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Session 6: Advocacy, law and stakeholders)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Animal law & policy"
+   ],
+   "summary": "Examines lobbying in defence of bullfighting in Spain. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-unlocking-chinese-perceptions-of-animals-and",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Unlocking Chinese perceptions of animals and animal advocacy",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Session 6: Advocacy, law and stakeholders)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Moral status"
+   ],
+   "summary": "Explores how people in China view animals and animal advocacy. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-monitoring-evaluation-learning-at-proveg-a",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Monitoring, evaluation & learning at ProVeg – A practical application of behavioural science research in helping to reduce the global consumption of animals",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Session 6: Advocacy, law and stakeholders)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "Describes how ProVeg uses behavioural science in monitoring and evaluating its work to reduce animal consumption. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-interest-groups-discourse-and-food-orientations",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Interest groups, discourse and food orientations. The case of the european dairy industry",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Session 6: Advocacy, law and stakeholders)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Animal law & policy",
+    "Farmed animals"
+   ],
+   "summary": "Analyses the European dairy industry's interest-group discourse about food. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-activist-alchemists-uniting-scientist-identity-and",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Activist Alchemists: Uniting Scientist Identity and Climate Advocacy",
+   "by": "Not listed on programme page (session chair: Kathryn Francis, Invited Symposium 6: Intersecting identities)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [],
+   "summary": "Looks at how scientists combine their scientific identity with climate advocacy. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-it-s-an-arbitrary-line-between",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "\"It's an arbitrary line between living beings\": Investigating the centre and testing the boundaries of vegan, vegetarian and flexitarian identities",
+   "by": "Not listed on programme page (session chair: Kathryn Francis, Invited Symposium 6: Intersecting identities)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals",
+    "Moral circle"
+   ],
+   "summary": "Probes what lies at the core of vegan, vegetarian and flexitarian identities and where their boundaries fall. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-a-willingness-to-accept-measure-of",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "A Willingness-to-Accept Measure of the Valuation of Farm Animal Welfare",
+   "by": "Not listed on programme page (session chair: Kathryn Francis, Invited Symposium 6: Intersecting identities)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Proposes measuring how much people value farm animal welfare by what they would accept to give it up. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-one-pig-for-five-humans-how",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "One pig for five humans? How dietary identities and motivations predict prioritisation of humans over animals.",
+   "by": "Not listed on programme page (session chair: Kathryn Francis, Invited Symposium 6: Intersecting identities)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1329",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Tests how diet identity and motives predict how many animals people would trade for humans in moral dilemmas. (Programme listing only; summary inferred from the title.)",
+   "why": "Measures human-over-animal moral priority, a core quantity in moral-circle and longtermist trade-offs.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-ideological-resistance-to-vegans-an-identity",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Ideological resistance to vegans: An identity-based motivational account",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Symposium 8: Resistance to vegans)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Explains resistance to vegans through identity-based motives. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-stereotyping-plant-based-eaters-how-are",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Stereotyping plant-based eaters: How are they seen and by whom?",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Symposium 8: Resistance to vegans)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Maps stereotypes about plant-based eaters and who holds them. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-role-of-family-and-friends",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The role of family and friends on becoming or not veg*n, from childhood to adulthood, in China",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Symposium 8: Resistance to vegans)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Examines how family and friends in China influence whether people become vegetarian or vegan. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-social-psychological-profiles-of-self",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The social-psychological profiles of self-identified anti-vegans",
+   "by": "Not listed on programme page (session chair: Rebecca Gregson, Symposium 8: Resistance to vegans)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Profiles people who call themselves anti-vegan. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-moral-psychological-differences-between-vegetarians",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The moral psychological differences between vegetarians and vegans",
+   "by": "Not listed on programme page (session chairs: Kristof Dhont & Maria Ioannidou, Symposium 9: New perspectives on speciesism)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Moral circle",
+    "Farmed animals"
+   ],
+   "summary": "Compares the moral psychology (e.g., speciesism, moral foundations) of vegetarians and vegans. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-dont-mind-milk-dairy-cows",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "Don't mind milk? The role of animal suffering, speciesism, and guilt in the denial of mind and moral status of dairy cows",
+   "by": "Maria Ioannidou, Valerie Lesk, Barbara Stewart-Knox, Kathryn B. Francis",
+   "year": "2024",
+   "venue": "Food Quality and Preference 114, 105082 (2024); presented at PHAIR 2023",
+   "url": "https://doi.org/10.1016/j.foodqual.2023.105082",
+   "tags": [
+    "Farmed animals",
+    "Moral status",
+    "Moral circle"
+   ],
+   "summary": "A preregistered experiment found that showing more harm to dairy cows raised guilt, which led people to deny cows' minds and moral status but also raised intentions to cut dairy; the effects were stronger among more speciesist participants.",
+   "why": "Shows a motivated mind-denial mechanism that limits moral-circle expansion to exploited animals.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-the-role-of-speciesism-and-social",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "The role of speciesism and social norms in children's, adolescents' and adults' moral evaluation of meat-eating",
+   "by": "Not listed on programme page (session chairs: Kristof Dhont & Maria Ioannidou, Symposium 9: New perspectives on speciesism)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Moral circle",
+    "Farmed animals"
+   ],
+   "summary": "Tests how speciesism and social norms shape moral judgments of meat-eating from childhood to adulthood. (Programme listing only; summary inferred from the title.)",
+   "why": "Shows how speciesism develops and interacts with norms, which matters for widening the moral circle.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-non-speciesist-language",
+   "kind": "paper",
+   "tab": "animal",
+   "title": "Non-Speciesist Language Conveys Moral Commitments to Animals and Evokes Do-Gooder Derogation",
+   "by": "Stefan Leach, Kristof Dhont",
+   "year": "2023",
+   "venue": "Psychology of Human-Animal Intergroup Relations (journal), 2023; presented at PHAIR 2023",
+   "url": "https://doi.org/10.5964/phair.9869",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Finds that people who use non-speciesist language (e.g., calling an animal 'someone') are seen as morally committed to animals but are less wanted as acquaintances, especially by omnivores; only vegans warmed to them.",
+   "why": "It shows a social cost of linguistic moral-circle expansion, which matters for advocacy strategy.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-when-arguing-against-the-consumption-of",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "When arguing against the consumption of animals, should we talk about animal rights, the environment, or human health?",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Session 7: Meat reduction interventions)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Compares animal-rights, environmental and health arguments against eating animals. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-evaluating-the-effectiveness-of-vegetarian-appeals",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Evaluating the effectiveness of vegetarian appeals in daily life: Comparing positive and negative imagery, and gauging differential responses",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Session 7: Meat reduction interventions)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Field-tests positive versus negative imagery in vegetarian appeals. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-brain-training-for-meat-reduction-response",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Brain-training for meat reduction: Response inhibition combined with disgust-based evaluative conditioning reduces meat liking and choice",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Session 7: Meat reduction interventions)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Reports that response-inhibition training combined with disgust conditioning reduced meat liking and choice. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-23-effects-of-self-affirmation-on-the",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "Effects of self-affirmation on the openness to meat reduction and alternative protein sources",
+   "by": "Not listed on programme page (session chair: Chris Hopwood, Session 7: Meat reduction interventions)",
+   "year": "2023",
+   "venue": "PHAIR 2023 (Psychology of Human-Animal Intergroup Relations, Canterbury)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/?p=1335",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Tests whether self-affirmation makes people more open to eating less meat and to alternative proteins. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-toward-an-understanding-of-our-psychological",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Toward an understanding of our psychological connection with other animals",
+   "by": "Catherine Amiot",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Keynote on the social psychology of humans' psychological connection and identification with other animals. (Programme listing only; summary inferred from the title.)",
+   "why": "Human identification with animals is a foundational mechanism for moral-circle inclusion.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-making-compassion-easier",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Making compassion easier",
+   "by": "Tobias Leenaert",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "Keynote arguing that advocates should make compassionate choices easier rather than relying on moral persuasion alone. (Programme listing only; summary inferred from the title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-animals-and-animus-how-our-relations",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Animals and Animus: How our relations with animals speak to the essence of human nature",
+   "by": "Gordon Hodson",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Keynote arguing that how humans treat animals reveals basic features of human prejudice and intergroup psychology. (Programme listing only; summary inferred from the title.)",
+   "why": "It links speciesism to general intergroup prejudice, a core idea in the psychology of the moral circle.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-how-to-help-people-ditch-meat",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: How to help people ditch meat: What works? (Invited Symposium 1)",
+   "by": "João Graça, Jared Piazza, Rebecca Gregson, Steve Loughnan, Victoria Krings",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Symposium on evidence about which interventions reduce meat consumption. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-perspectives-on-speciesism-and-the-moral",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Perspectives on speciesism and the moral standing of animals (Session 1)",
+   "by": "Sarah Gradidge, Lynda M Korimboccus, Luke McGuire, Brett Mills",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Session on speciesism and how people assign moral standing to animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "Speciesism and animals' moral standing are core moral-circle topics.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-encircling-the-animal-industrial-complex-social",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Encircling the animal-industrial complex: Social science reflections on Animal Rebellion (Invited Symposium 2)",
+   "by": "Emma Franklin, Alex Lockwood, Kerri Waters, Dan Kidby",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Social-science reflections on the Animal Rebellion movement and the legacy of direct action for climate and animal activism. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-ideological-roots-of-speciesism-environmentalism-and",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Ideological roots of speciesism, environmentalism, and meat consumption (Symposium 3)",
+   "by": "Kristof Dhont, Rose Meleady, Alina Salmen, Wen Zhou",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral circle",
+    "Farmed animals"
+   ],
+   "summary": "Symposium linking right-wing and dominance ideologies to speciesism, environmental attitudes and meat eating. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "It traces speciesism to ideology (e.g., social dominance), which bears on the limits of the moral circle.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-meat-consumption-and-meat-reduction-session",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Meat consumption and meat reduction (Session 2)",
+   "by": "Christopher Bryant, Carolin Eirich, Maike Riedinger, Maya Mathur, Jacob Peacock, Gina Song Lopez",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on what drives and reduces meat consumption, including meta-scientific work on intervention effects. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-human-animal-contact-relationships-session-3",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Human-animal contact & relationships (Session 3)",
+   "by": "Nia Baker, Marika S. Bell, Maria Martelli, Wen Zhou",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Companion animals"
+   ],
+   "summary": "Session on contact with animals and human–animal relationships. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-intersectional-perspectives-session-4",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Intersectional perspectives (Session 4)",
+   "by": "Jodey Castricano, Zeynep Gizem Haspolat, Joshua Rottman, Cressida Wilson",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral status"
+   ],
+   "summary": "Session on intersections between animal oppression and other social justice issues. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-understanding-why-adults-abuse-animals-new",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Understanding why adults abuse animals: New developments in theory and evidence-based practice (Invited Symposium 4)",
+   "by": "Emma Alleyne, Lazaros Gonidis, Claire Blakey",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Companion animals"
+   ],
+   "summary": "Symposium on theory and evidence about why adults abuse animals and how to intervene. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-animal-activism-advocacy-session-5",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Animal activism & advocacy (Session 5)",
+   "by": "Mina Da Rui, Jamie Harris, Rocío Thovar, Samantha Stanley",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Effective altruism"
+   ],
+   "summary": "Session on animal activism and the effectiveness of advocacy. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-animal-rights-big-and-small-considering",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Animal rights big and small: Considering scale of activism (Invited Symposium 5)",
+   "by": "Corey Wrenn, Jo Kidd, Monika Becker, Zoei Sutton",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Sociology symposium on how the scale of animal-rights activism, from grassroots to large organisations, matters. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-effective-animal-advocacy-discussion-panel",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Effective Animal Advocacy (discussion panel)",
+   "by": "Kristof Dhont, Maria Ioannidou (moderators); Corey Wrenn, Tobias Leenaert, Nella Giatrakou, Jamie Harris (panelists)",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Effective altruism"
+   ],
+   "summary": "Panel discussion on what makes animal advocacy effective. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-the-psychology-of-vegans-and-vegetarians",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: The psychology of vegans and vegetarians (Session 6)",
+   "by": "Jo Anderson, Maria Ioannidou, Madeline Judge, Christopher Hopwood, Maike Weiper",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on the motives, personality and identity of vegans and vegetarians. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-barriers-and-deterrents-to-plant-based",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Barriers and deterrents to plant-based diets (Symposium 6)",
+   "by": "Ben De Groeve, Matthew Ruby, Daniel Rosenfeld, Hannibal Thai",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Symposium on what deters people from adopting plant-based diets. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-messaging-interventions-session-7",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Messaging & interventions (Session 7)",
+   "by": "Rakefet Cohen, Maddy Dawe, Jenna Kiddie, Doris Schneeberger, Roos Vonk",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals"
+   ],
+   "summary": "Session on messaging strategies and interventions for animal-friendly behaviour change. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-social-cognitive-perspectives-on-meat-consumption",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Social-cognitive perspectives on meat consumption (Session 8)",
+   "by": "Benjamin Buttlar, Ali Ladak, Joshua May, Shiva Pauer, Lorna Lamont",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Farmed animals",
+    "Moral status"
+   ],
+   "summary": "Session on cognitive processes such as dissonance and moral reasoning in meat eating. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-wild-animals-session-9",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Wild animals (Session 9)",
+   "by": "Garrett Broad, Oscar Horta, Verónica Sevillano, Daniela R. Waldhorn",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Wild animal welfare",
+    "Wild animals"
+   ],
+   "summary": "Session on attitudes to wild animals and wild animal suffering, with researchers including Oscar Horta and Daniela Waldhorn. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "A whole session on the psychology of attitudes to wild animals and their welfare, with leading wild-animal-suffering researchers.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-psychological-processes-and-factors-involved-in",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Psychological processes and factors involved in human-animal relations (Invited Symposium 7)",
+   "by": "Ana C. Leite, Christoph Klebl, Erin Ryan, Cluny South",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral circle"
+   ],
+   "summary": "Symposium on psychological processes in human–animal relations, advocacy and the human self. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-expanding-the-moral-circle-new-directions",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Expanding the moral circle: New directions in the moral psychology of speciesism (Invited Symposium 8)",
+   "by": "Jim A.C. Everett, Matti Wilks, Adam Feltz, Silke Feltz, Stefan Leach",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [
+    "Moral circle",
+    "Moral status"
+   ],
+   "summary": "Symposium on new research on speciesism and on expanding moral concern to animals. (Programme lists session title and speakers only; individual talk titles not available; summary inferred from the session title.)",
+   "why": "It is explicitly about moral-circle expansion and the moral psychology of speciesism.",
+   "thesis": true,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-21-poster-session",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2021: Poster session",
+   "by": "Eva Spiegelhofer, Marta K. Wronska, Chris Sangster, Courtney Dillard, Madelon North, Rebecca Gregson, Heather Henseler-Kozachenko, Jamie Woodhouse, Adéla Novotná, Tiago Pestilla Fabbri, Luke Herchenroeder",
+   "year": "2021",
+   "venue": "PHAIR 2021 (Psychology of Human-Animal Intergroup Relations, online)",
+   "url": "https://blogs.kent.ac.uk/animaladvocacy/files/2021/06/2021-Schedule-Animal-Advocacy-Conference-Updated-2.pdf",
+   "tags": [],
+   "summary": "Virtual posters shown over the three days; programme lists presenters only.",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-phairhai-25-keynote-talk-2",
+   "kind": "talk",
+   "tab": "animal",
+   "title": "PHAIR 2025: Keynote talk (Brooke Haggerty)",
+   "by": "Brooke Haggerty",
+   "year": "2025",
+   "venue": "PHAIR 2025 (Psychology of Human-Animal Intergroup Relations, Edinburgh)",
+   "url": "https://phairsociety.org/wp-content/uploads/2026/06/phair-2025-aac-programme-4.pdf",
+   "tags": [
+    "Farmed animals",
+    "Effective altruism"
+   ],
+   "summary": "Keynote by the Executive Director of Faunalytics on bringing research into animal advocacy. (Programme lists the speaker only; summary inferred.)",
+   "thesis": false,
+   "source": "PHAIR",
+   "added": "2026-12-21"
   }
  ]
 }
