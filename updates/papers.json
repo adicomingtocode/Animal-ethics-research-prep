@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-25",
  "items": [
   {
    "id": "js-2026-12-animal-inclusive-ai-ethics-llm",
@@ -5768,6 +5768,47 @@
    "thesis": false,
    "source": "PHAIR",
    "added": "2026-12-21"
+  },
+  {
+   "id": "js-2026-12-digital-minds-2026-year-review",
+   "kind": "post",
+   "tab": "animal",
+   "title": "Digital Minds in 2026: A Year in Review (Digital Minds Newsletter #7)",
+   "by": "Lucius Caviola, Ria Viswanathan, Will Millership, Bradford Saad",
+   "year": "2026",
+   "venue": "Digital Minds Newsletter (EA Forum)",
+   "url": "https://forum.effectivealtruism.org/posts/BLKRZMfogAXrDKu9G/digital-minds-in-2026-a-year-in-review-digital-minds",
+   "tags": [
+    "Digital minds",
+    "Moral status",
+    "Moral circle",
+    "Consciousness"
+   ],
+   "summary": "A broad survey of the year in AI consciousness and moral status: where the major AI developers now stand on model welfare, the split between campaigns against AI personhood and proposals to keep AI rights open, and the papal encyclical's verdict that AI cannot feel. It also flags shifting public attitudes, including Sentience Institute's finding that support for AI welfare fell in 2026 and a US–China comparison of attributions of AI consciousness.",
+   "why": "A one-stop map of the year's digital-minds debates, useful for situating the thesis's AI-and-animals and moral-circle chapters.",
+   "thesis": true,
+   "source": "Blog scan",
+   "added": "2026-12-25"
+  },
+  {
+   "id": "js-2026-12-model-welfare-oppose-long-rl",
+   "kind": "post",
+   "tab": "animal",
+   "title": "If you take model welfare seriously, shouldn't you oppose long RL?",
+   "by": "unruly abstractions",
+   "year": "2026",
+   "venue": "LessWrong",
+   "url": "https://www.lesswrong.com/posts/WY3t8KB6HBX8ZEGor/if-you-take-model-welfare-seriously-shouldn-t-you-oppose",
+   "tags": [
+    "Digital minds",
+    "S-risks",
+    "Suffering-focused ethics"
+   ],
+   "summary": "Argues that if language models might be sentient, long reinforcement-learning runs, built around repeated failure and correction, could create large and unnoticed amounts of negative experience. Those who give real credence to LLM moral status should therefore consider opposing such training until the risk is reduced; the author invites readers to find where the argument fails.",
+   "why": "A concrete case of how training practices could generate digital suffering at scale, bearing on the thesis's s-risk discussion.",
+   "thesis": true,
+   "source": "Blog scan",
+   "added": "2026-12-25"
   }
  ]
 }
